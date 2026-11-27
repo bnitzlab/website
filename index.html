@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="An R&amp;D Lab exploring how new notation can change the way we think">
+  <title>BNITZ</title>
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="sidebar">
+    <h1><a class="wordmark" href="./">BNITZ</a></h1>
+    <p class="tagline">An R&amp;D Lab exploring how new notation can change the way we think</p>
+    <div class="reader-links">
+      <a href="mailto:nrcbtz@gmail.com" aria-label="Email Enrico Bottazzi">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>
+      </a>
+      <a href="https://github.com/bnitz-lab" target="_blank" rel="noopener noreferrer" aria-label="BNITZ on GitHub">
+        <img src="media/github.svg" width="16" height="16" alt="">
+      </a>
+    </div>
+  </header>
+  <main>
+    <ul class="readings-list" aria-label="Projects">
+      <li>
+        <a class="reading" href="https://bnitz.org/" aria-controls="lang-frame"><span>BNITZ Lang</span><time datetime="2026">2026</time></a>
+      </li>
+      <li>
+        <button class="reading" type="button" aria-expanded="false" aria-controls="face-frame"><span>Word2Face</span><time datetime="2026">2026</time></button>
+      </li>
+      <li>
+        <a class="reading" href="https://enricobottazzi.github.io/langprint-bench/" aria-controls="print-frame"><span>LangPrint Bench</span><time datetime="2026">2026</time></a>
+      </li>
+    </ul>
+    <div class="previews">
+      <figure class="preview" id="lang-frame" aria-label="A core and three satellites in a BNITZ map" hidden>
+        <div class="map">
+          <div class="orbit"></div>
+          <img class="symbol core" src="media/core.svg" alt="">
+          <img class="symbol s1" src="media/method.svg" alt="">
+          <img class="symbol s2" src="media/evidence.svg" alt="">
+          <img class="symbol s3" src="media/background.svg" alt="">
+        </div>
+      </figure>
+      <figure class="preview" id="face-frame" aria-label="Word2Face portrait generated from the word violin" hidden>
+        <img class="portrait" src="media/word2face-still.webp" alt="A grey sculpted head representing the word violin">
+        <figcaption>violin</figcaption>
+      </figure>
+      <figure class="preview" id="print-frame" aria-label="The opening of Printcrime in English and Italian" hidden>
+        <div class="spread">
+          <div class="book-page" lang="en"><small>English</small><p>The coppers smashed my father’s printer when I was eight.</p></div>
+          <div class="book-page" lang="it"><small>Italiano</small><p>Quando avevo otto anni, i poliziotti distrussero la stampante di mio padre.</p></div>
+        </div>
+        <figcaption>Cory Doctorow, <i>Printcrime</i></figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
