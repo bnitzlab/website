@@ -1,6 +1,7 @@
 const list = document.querySelector('.readings-list');
 const rows = [...list.querySelectorAll('.reading')];
-const portrait = list.querySelector('button.reading');
+const word2Face = list.querySelector('button.reading');
+const portraitToggle = document.querySelector('button[aria-controls="inspirations-scene"]');
 const inspirations = document.querySelector('.inspirations-scene');
 const people = document.querySelector('#people');
 const highlight = document.querySelector('#portrait-highlight');
@@ -73,12 +74,13 @@ document.addEventListener('pointerdown', event => {
 renderPerson();
 
 function show(selected) {
-  if (selected) clearPerson();
-  inspirations.hidden = Boolean(selected);
+  inspirations.hidden = selected !== portraitToggle;
+  if (inspirations.hidden) clearPerson();
+  portraitToggle.setAttribute('aria-expanded', String(!inspirations.hidden));
   for (const row of rows) {
     document.getElementById(row.getAttribute('aria-controls')).hidden = row !== selected;
   }
-  portrait.setAttribute('aria-expanded', String(selected === portrait));
+  word2Face.setAttribute('aria-expanded', String(selected === word2Face));
 }
 
 for (const row of rows) {
@@ -96,20 +98,21 @@ list.addEventListener('focusout', event => {
   if (!list.contains(event.relatedTarget)) show(pinned);
 });
 list.addEventListener('keydown', event => {
-  // Make the drawing available before Tab chooses its next focus target.
+  // Restore the chosen panel before Tab looks for the next focus target.
   if (event.key === 'Tab' && !event.shiftKey && event.target === rows.at(-1)) {
-    pinned = null;
-    show(null);
+    show(pinned);
   }
 });
-portrait.addEventListener('click', () => {
-  pinned = pinned ? null : portrait;
-  show(pinned);
-});
+for (const toggle of [word2Face, portraitToggle]) {
+  toggle.addEventListener('click', () => {
+    pinned = pinned === toggle ? null : toggle;
+    show(pinned);
+  });
+}
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
+    if (inspirations.contains(document.activeElement)) portraitToggle.focus();
     pinned = null;
-    clearPerson();
     show(null);
   }
 });

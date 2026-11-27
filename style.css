@@ -20,11 +20,12 @@ a { color: inherit; text-decoration: none; }
 .sidebar { position: absolute; top: 64px; inset-inline: 72px; }
 .wordmark { font: 400 32px/1.2 Arial, Helvetica, sans-serif; color: #000; display: block; width: fit-content; height: 45px; margin-inline-start: -2px; }
 .reader-links { position: absolute; top: 5px; right: 0; display: flex; align-items: center; gap: 8px; }
-.reader-links a { display: flex; padding: 6px 0 6px 8px; }
+.reader-links button { color: inherit; background: transparent; border: 0; cursor: pointer; }
+.reader-links > :is(a, button) { display: flex; padding: 6px 0 6px 8px; }
 .reader-links img { object-fit: contain; }
 .tagline, main { font: 400 xx-small/135% Verdana, Geneva, Helvetica, Arial, sans-serif; }
 .tagline { margin-top: 2px; }
-.wordmark:focus-visible, .reader-links a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.wordmark:focus-visible, .reader-links > :focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 
 main {
   margin: 0 72px;
