@@ -39,6 +39,37 @@
       </li>
     </ul>
     <div class="previews">
+      <figure class="inspirations-scene">
+        <svg class="table-drawing" viewBox="0 0 1774 887" role="group" aria-label="BNITZ inspirations at Leibniz’s drafting table">
+          <defs>
+            <clipPath id="portrait-clip"><use id="active-outline"/></clipPath>
+            <mask id="behind-leibniz" maskUnits="userSpaceOnUse" x="0" y="0" width="1774" height="887">
+              <rect width="1774" height="887" fill="white"/>
+              <use href="media/inspirations.svg#leibniz" fill="black"/>
+            </mask>
+            <filter id="portrait-marker" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+              <!-- Lay flat marker over the light paper while retaining the dark ink. -->
+              <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -3" result="paper"/>
+              <feFlood class="marker-color"/>
+              <feComposite in2="paper" operator="in"/>
+              <feBlend in2="SourceGraphic" mode="multiply"/>
+            </filter>
+          </defs>
+          <image id="table-art" href="media/leibniz-table.webp" width="1774" height="887"/>
+          <g id="portrait-highlight" visibility="hidden" pointer-events="none">
+            <g clip-path="url(#portrait-clip)"><use href="#table-art" filter="url(#portrait-marker)"/></g>
+          </g>
+          <g id="people">
+            <use href="media/inspirations.svg#wolfram" tabindex="0" role="button" aria-label="Stephen Wolfram"/>
+            <use href="media/inspirations.svg#sapir" tabindex="0" role="button" aria-label="Edward Sapir"/>
+            <use href="media/inspirations.svg#whorf" tabindex="0" role="button" aria-label="Benjamin Lee Whorf"/>
+            <use href="media/inspirations.svg#chiang" tabindex="0" role="button" aria-label="Ted Chiang"/>
+            <use href="media/inspirations.svg#victor" tabindex="0" role="button" aria-label="Bret Victor"/>
+            <use href="media/inspirations.svg#leibniz" tabindex="0" role="button" aria-label="Gottfried Wilhelm Leibniz"/>
+          </g>
+        </svg>
+        <figcaption class="portrait-name"></figcaption>
+      </figure>
       <figure class="preview" id="lang-frame" aria-label="A core and three satellites in a BNITZ map" hidden>
         <div class="map">
           <div class="orbit"></div>
