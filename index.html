@@ -35,13 +35,13 @@
   <main>
     <ul class="readings-list" aria-label="Projects">
       <li>
-        <a class="reading" href="https://bnitz.org/" aria-controls="lang-frame"><span>BNITZ Lang</span><time datetime="2026">2026</time></a>
+        <a class="reading" href="https://bnitz.org/" target="_blank" rel="noopener" aria-controls="lang-frame"><span>BNITZ Lang</span><time datetime="2026">2026</time></a>
       </li>
       <li>
-        <button class="reading" type="button" aria-expanded="false" aria-controls="face-frame"><span>Word2Face</span><time datetime="2026">2026</time></button>
+        <a class="reading" href="https://github.com/bnitz-lab/word2face" target="_blank" rel="noopener" aria-controls="face-frame"><span>Word2Face</span><time datetime="2026">2026</time></a>
       </li>
       <li>
-        <a class="reading" href="https://enricobottazzi.github.io/langprint-bench/" aria-controls="print-frame"><span>LangPrint Bench</span><time datetime="2026">2026</time></a>
+        <a class="reading" href="https://enricobottazzi.github.io/langprint-bench/" target="_blank" rel="noopener" aria-controls="print-frame"><span>LangPrint Bench</span><time datetime="2026">2026</time></a>
       </li>
     </ul>
     <div class="previews">
@@ -61,17 +61,39 @@
               <feBlend in2="SourceGraphic" mode="multiply"/>
             </filter>
           </defs>
-          <image id="table-art" href="media/leibniz-table.webp" width="1774" height="887"/>
+          <g id="table-art">
+            <image href="media/leibniz-table.webp" width="1774" height="887"/>
+            <use href="media/inspirations.svg#printed-papers"/>
+          </g>
           <g id="portrait-highlight" visibility="hidden" pointer-events="none">
             <g clip-path="url(#portrait-clip)"><use href="#table-art" filter="url(#portrait-marker)"/></g>
           </g>
           <g id="people">
+            <!-- ca. 1675 estimates the period of the notation experiments. This sheet's exact date remains unconfirmed. -->
+            <a href="https://commons.wikimedia.org/wiki/File:Leibniz_Manuscript_of_integral_and_differential_notation.png" target="_blank" rel="noopener" aria-label="Manuscript of Integral and Differential Notation · Gottfried Wilhelm Leibniz · ca. 1675">
+              <use href="media/inspirations.svg#leibniz-manuscript"/>
+            </a>
+            <a href="https://web.mit.edu/allanmc/www/whorf.scienceandlinguistics.pdf" target="_blank" rel="noopener" aria-label="Science and Linguistics · Benjamin Lee Whorf · 1940">
+              <use href="media/inspirations.svg#paper-stack"/>
+            </a>
             <use href="media/inspirations.svg#wolfram" tabindex="0" role="button" aria-label="Stephen Wolfram"/>
+            <a href="https://www.stephenwolfram.com/publications/mathematical-notation-past-future/" target="_blank" rel="noopener" aria-label="Mathematical Notation: Past and Future · Stephen Wolfram · 2000" aria-description="Wolfram’s MacBook">
+              <use href="media/inspirations.svg#wolfram-laptop"/>
+            </a>
             <use href="media/inspirations.svg#sapir" tabindex="0" role="button" aria-label="Edward Sapir"/>
             <use href="media/inspirations.svg#whorf" tabindex="0" role="button" aria-label="Benjamin Lee Whorf"/>
             <use href="media/inspirations.svg#chiang" tabindex="0" role="button" aria-label="Ted Chiang"/>
+            <a href="https://raley.english.ucsb.edu/wp-content/uploads/Reading/Chiang-story.pdf" target="_blank" rel="noopener" aria-label="Story of Your Life · Ted Chiang · 1998">
+              <use href="media/inspirations.svg#chiang-book"/>
+            </a>
             <use href="media/inspirations.svg#victor" tabindex="0" role="button" aria-label="Bret Victor"/>
+            <a href="https://worrydream.com/MediaForThinkingTheUnthinkable/" target="_blank" rel="noopener" aria-label="Media for Thinking the Unthinkable · Bret Victor · 2013">
+              <use href="media/inspirations.svg#victor-laptop"/>
+            </a>
             <use href="media/inspirations.svg#leibniz" tabindex="0" role="button" aria-label="Gottfried Wilhelm Leibniz"/>
+            <a href="https://archive.org/details/ita-bnc-mag-00000844-001/page/n30/mode/2up" target="_blank" rel="noopener" aria-label="Dissertatio de Arte Combinatoria · Gottfried Wilhelm Leibniz · 1666">
+              <use href="media/inspirations.svg#combinatoria-book"/>
+            </a>
           </g>
         </svg>
         <figcaption class="portrait-name"></figcaption>

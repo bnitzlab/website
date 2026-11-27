@@ -1,86 +1,89 @@
 const list = document.querySelector('.readings-list');
 const rows = [...list.querySelectorAll('.reading')];
-const word2Face = list.querySelector('button.reading');
 const portraitToggle = document.querySelector('button[aria-controls="inspirations-scene"]');
 const inspirations = document.querySelector('.inspirations-scene');
-const people = document.querySelector('#people');
+const portraitItems = document.querySelector('#people');
+const portraitButtons = portraitItems.querySelectorAll('[role="button"]');
 const highlight = document.querySelector('#portrait-highlight');
 const outline = document.querySelector('#active-outline');
 const caption = document.querySelector('.portrait-name');
 let pinned = null;
-let hoveredPerson = null;
-let focusedPerson = null;
-let selectedPerson = null;
+let hoveredItem = null;
+let focusedItem = null;
+let selectedItem = null;
 
-function renderPerson() {
-  const person = hoveredPerson || focusedPerson || selectedPerson;
-  caption.textContent = person?.getAttribute('aria-label') || '';
-  highlight.setAttribute('visibility', person ? 'visible' : 'hidden');
-  if (person) {
-    const path = person.getAttribute('href');
+function renderPortrait() {
+  const item = hoveredItem || focusedItem || selectedItem;
+  caption.textContent = item?.getAttribute('aria-label') || '';
+  highlight.setAttribute('visibility', item ? 'visible' : 'hidden');
+  if (item) {
+    const shape = item.querySelector('use') || item;
+    const path = shape.getAttribute('href');
     outline.setAttribute('href', path);
     if (path.endsWith('#leibniz')) highlight.removeAttribute('mask');
     else highlight.setAttribute('mask', 'url(#behind-leibniz)');
   }
-  for (const control of people.children) {
-    control.setAttribute('aria-pressed', String(control === selectedPerson));
+  for (const button of portraitButtons) {
+    button.setAttribute('aria-pressed', String(button === selectedItem));
   }
 }
 
-function clearPerson() {
-  hoveredPerson = focusedPerson = selectedPerson = null;
-  renderPerson();
+function clearPortrait() {
+  hoveredItem = focusedItem = selectedItem = null;
+  renderPortrait();
 }
 
-function togglePerson(person) {
-  selectedPerson = selectedPerson === person ? null : person;
-  renderPerson();
+function toggleItem(item) {
+  selectedItem = selectedItem === item ? null : item;
+  renderPortrait();
 }
 
-for (const person of people.children) {
-  person.addEventListener('pointerenter', event => {
+for (const item of portraitItems.children) {
+  item.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
-    hoveredPerson = person;
-    renderPerson();
+    hoveredItem = item;
+    renderPortrait();
   });
-  person.addEventListener('pointerleave', () => {
-    hoveredPerson = null;
-    renderPerson();
+  item.addEventListener('pointerleave', () => {
+    hoveredItem = null;
+    renderPortrait();
   });
-  person.addEventListener('focus', () => {
-    focusedPerson = person.matches(':focus-visible') ? person : null;
-    if (focusedPerson) hoveredPerson = null;
-    renderPerson();
+  item.addEventListener('focus', () => {
+    focusedItem = item.matches(':focus-visible') ? item : null;
+    if (focusedItem) hoveredItem = null;
+    renderPortrait();
   });
-  person.addEventListener('blur', () => {
-    focusedPerson = null;
-    renderPerson();
+  item.addEventListener('blur', () => {
+    focusedItem = null;
+    renderPortrait();
   });
-  person.addEventListener('click', () => {
-    focusedPerson = null;
-    togglePerson(person);
+}
+
+for (const button of portraitButtons) {
+  button.addEventListener('click', () => {
+    focusedItem = null;
+    toggleItem(button);
   });
-  person.addEventListener('keydown', event => {
+  button.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      if (!event.repeat) togglePerson(person);
+      if (!event.repeat) toggleItem(button);
     }
   });
 }
 
 document.addEventListener('pointerdown', event => {
-  if (!people.contains(event.target)) clearPerson();
+  if (!portraitItems.contains(event.target)) clearPortrait();
 });
-renderPerson();
+renderPortrait();
 
 function show(selected) {
   inspirations.hidden = selected !== portraitToggle;
-  if (inspirations.hidden) clearPerson();
+  if (inspirations.hidden) clearPortrait();
   portraitToggle.setAttribute('aria-expanded', String(!inspirations.hidden));
   for (const row of rows) {
     document.getElementById(row.getAttribute('aria-controls')).hidden = row !== selected;
   }
-  word2Face.setAttribute('aria-expanded', String(selected === word2Face));
 }
 
 for (const row of rows) {
@@ -103,12 +106,10 @@ list.addEventListener('keydown', event => {
     show(pinned);
   }
 });
-for (const toggle of [word2Face, portraitToggle]) {
-  toggle.addEventListener('click', () => {
-    pinned = pinned === toggle ? null : toggle;
-    show(pinned);
-  });
-}
+portraitToggle.addEventListener('click', () => {
+  pinned = pinned === portraitToggle ? null : portraitToggle;
+  show(pinned);
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (inspirations.contains(document.activeElement)) portraitToggle.focus();
