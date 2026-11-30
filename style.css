@@ -88,9 +88,9 @@ main {
 .keyed-arrow > mo:first-child[stretchy="false"] + * { transform: translateY(0.08em); }
 
 .article-page { display: block; padding-top: 64px; }
-.article-page article { line-height: 1.7; }
+.article-page article { font-size: 9.8px; line-height: 1.7; }
 .article-heading { margin-bottom: 25px; line-height: 135%; }
-.article-heading h1 { margin-bottom: 7px; font-size: 11px; }
+.article-heading h1 { margin-bottom: 7px; font-size: 12px; line-height: 1.25; }
 .article-page :is(p, ul) { margin: 0 0 20px; }
 .article-page a { text-decoration: underline; text-underline-offset: 0.15em; }
 .article-page blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid #ddd; }
