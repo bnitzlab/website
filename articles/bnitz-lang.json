@@ -1,0 +1,777 @@
+{
+  "article": {
+    "version": 3,
+    "title": "BNITZ: a visual notation for scientific arguments",
+    "author": "E. Bottazzi",
+    "year": 2026,
+    "text": "Scientific papers share recurring structures across disciplines. Whether we’re reading a paper in astrophysics, linguistics, biology or cryptography, we often ask the same questions. What problem does it address? What does it contribute? What evidence supports that contribution?\n\nA. N. Whitehead argued that a good notation sets the brain free to concentrate on more advanced problems. Could a shared visual notation do the same for readers trying to follow a scientific argument?\n\nBNITZ is a visual notation for navigating scientific literature. Inspired by nucleus–satellite relations in Rhetorical Structure Theory, it represents a paper as a planetary map. The Core sits at the centre and represents the paper’s main contribution. Each satellite takes one of six roles (Problem, Background, Method, Implication, Evidence or Scope) according to how it relates to the planet it orbits. These relations can nest. For example, a Method planet can orbit the Core and have a Background planet of its own that shows which earlier work the method builds on.\n\nThe BNITZ Chrome extension uses an LLM to draw maps from arXiv papers. It first maps the abstract, then finds passages in the body of the paper that correspond to each planet. Selecting a planet highlights those passages in the paper.\n\nThe long-term goal is to establish BNITZ as the notation for reading and writing scientific arguments.",
+    "core": "s1",
+    "spans": [
+      {
+        "id": "s1",
+        "start": 483,
+        "end": 548,
+        "highlights": [
+          {
+            "start": 483,
+            "end": 548
+          },
+          {
+            "start": 548,
+            "end": 661
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "parent": "s1",
+        "relation": "background",
+        "start": 0,
+        "end": 279,
+        "highlights": [
+          {
+            "start": 0,
+            "end": 279
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "parent": "s1",
+        "relation": "problem",
+        "start": 281,
+        "end": 481,
+        "highlights": [
+          {
+            "start": 281,
+            "end": 481
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "parent": "s1",
+        "relation": "method",
+        "start": 662,
+        "end": 889,
+        "highlights": [
+          {
+            "start": 662,
+            "end": 889
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "parent": "s1",
+        "relation": "implication",
+        "start": 1056,
+        "end": 1125,
+        "highlights": [
+          {
+            "start": 1056,
+            "end": 1125
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "parent": "s1",
+        "relation": "implication",
+        "start": 1292,
+        "end": 1394,
+        "highlights": [
+          {
+            "start": 1292,
+            "end": 1394
+          }
+        ]
+      }
+    ]
+  },
+  "definitions": {
+    "core": "The paper’s main contribution. It can be a finding, theorem, argument, synthesis, artifact, guideline, or research plan.",
+    "problem": "States the question, gap, or practical problem the parent addresses.",
+    "background": "Gives prior work, definitions, or other context needed to understand the parent.",
+    "method": "Describes how the parent’s result was obtained or how its proposed work would be carried out.",
+    "implication": "States what follows from the parent, such as a prediction, an application, a next step, or a higher-level consequence.",
+    "evidence": "Uses results, analyses, or comparisons to support, challenge, or assess the parent.",
+    "scope": "Specifies where, when, or under what conditions the parent applies, including limitations and assumptions."
+  },
+  "examples": {
+    "three_models_for_the_description_of_language.bnitz": {
+      "version": 3,
+      "title": "Three Models for the Description of Language",
+      "text": "We investigate several conceptions of linguistic structure to determine whether or not they can provide simple and \"revealing\" grammars that generate all of the sentences of English and only these. We find that no finite-state Markov process that produces symbols with transition from state to state can serve as an English grammar. Furthermore, the particular subclass of such processes that produce n-order statistical approximations to English do not come closer, with increasing n, to matching the output of an English grammar. We formalize the notions of \"phrase structure\" and show that this gives us a method for describing language which is essentially more powerful, though still representable as a rather elementary type of finite-state process. Nevertheless, it is successful only when limited to a small subset of simple sentences. We study the formal properties of a set of grammatical transformations that carry sentences with phrase structure into new sentences with derived phrase structure, showing that transformational grammars are processes of the same elementary type as phrase-structure grammars; that the grammar of English is materially simplified if phrase structure description is limited to a kernel of simple sentences from which all other sentences are constructed by repeated transformations; and that this view of linguistic structure gives a certain insight into the use and understanding of language. ",
+      "core": "s5",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 532,
+          "end": 756,
+          "highlights": [
+            {
+              "start": 532,
+              "end": 756
+            }
+          ],
+          "parent": "s5",
+          "relation": "background"
+        },
+        {
+          "id": "s2",
+          "start": 756,
+          "end": 844,
+          "highlights": [
+            {
+              "start": 756,
+              "end": 844
+            }
+          ],
+          "parent": "s1",
+          "relation": "scope"
+        },
+        {
+          "id": "s3",
+          "start": 844,
+          "end": 1008,
+          "highlights": [
+            {
+              "start": 844,
+              "end": 1008
+            }
+          ],
+          "parent": "s5",
+          "relation": "method"
+        },
+        {
+          "id": "s5",
+          "start": 1124,
+          "end": 1323,
+          "highlights": [
+            {
+              "start": 1021,
+              "end": 1046
+            },
+            {
+              "start": 1047,
+              "end": 1118
+            },
+            {
+              "start": 1124,
+              "end": 1323
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "start": 0,
+          "end": 198,
+          "highlights": [
+            {
+              "start": 0,
+              "end": 198
+            }
+          ],
+          "parent": "s5",
+          "relation": "problem"
+        },
+        {
+          "id": "s8",
+          "start": 198,
+          "end": 531,
+          "highlights": [
+            {
+              "start": 198,
+              "end": 332
+            },
+            {
+              "start": 333,
+              "end": 531
+            }
+          ],
+          "parent": "s5",
+          "relation": "background"
+        }
+      ],
+      "author": "N. Chomsky",
+      "year": 1956,
+      "source": "https://ieeexplore.ieee.org/document/1056813"
+    },
+    "on_the_psychophysical_law.bnitz": {
+      "version": 3,
+      "title": "On the Psychophysical Law",
+      "author": "S. Stevens",
+      "year": 1957,
+      "text": "This paper has rambled far enough afield at this point and it is time to try to restate the issues in briefer compass. The main points are these. Two general classes of perceptual continua can be distinguished by means of four functional criteria. On Class I or \"quantitative\" continua the j.n.d. increases in subjective size as psychological magnitude increases, category rating-scales are concave downward when plotted against psychological magnitude, comparative judgments exhibit a timeorder error (a \"category effect\"), and equisection experiments exhibit hysteresis. On Class II or \"qualitative\" continua these four effects are apparently absent. Class I, called prothetic, includes those continua on which discrimination is mediated by an additive mechanism at the physiological level; Class II, called metathetic, includes those mediated by a substitutive mechanism. On Class I (prothetic) continua the use of one or more of four kinds of direct methods for constructing ratio scales reveals that equal stimulus ratios tend to produce equal subjective ratios. Hence, to a first-order approximation the \"psychophysical law\" relating stimulus and response is a power function. The exponent, as measured on fourteen different continua, varies from about 0.3 for loudness to about 2.0 for visual flash rate. A few workers in the past have conjectured this power function, even starting sometimes from wrong assumptions. Only lately, however, is this law becoming securely anchored in experiment. Fechner's logarithmic law is not found in experiment for the simple reason that resolving power (the j.n.d.) is not constant in psychological units, but is roughly proportional to psychological magnitude. For this reason, all procedures of Fechnerian extraction, like the method of pair comparisons and its related techniques, which seek to build scales out of \"unitized\" measures of dispersion, are not proper methods for scaling magnitudes that behave like Class I or prothetic continua. Whenever psychological scales are called for, direct ratio scaling methods should probably be tried.",
+      "source": "https://citeseerx.ist.psu.edu/document?doi=7784d3af65ef8979784c2e0032226c8898fcedfc&repid=rep1&type=pdf#page=26",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 1068,
+          "end": 1182,
+          "highlights": [
+            {
+              "start": 875,
+              "end": 1067
+            },
+            {
+              "start": 1068,
+              "end": 1182
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "start": 146,
+          "end": 247,
+          "highlights": [
+            {
+              "start": 146,
+              "end": 247
+            },
+            {
+              "start": 248,
+              "end": 572
+            },
+            {
+              "start": 573,
+              "end": 652
+            },
+            {
+              "start": 653,
+              "end": 874
+            }
+          ],
+          "parent": "s1",
+          "relation": "scope"
+        },
+        {
+          "id": "s3",
+          "start": 1183,
+          "end": 1311,
+          "highlights": [
+            {
+              "start": 1183,
+              "end": 1311
+            }
+          ],
+          "parent": "s1",
+          "relation": "evidence"
+        },
+        {
+          "id": "s4",
+          "start": 1990,
+          "end": 2090,
+          "highlights": [
+            {
+              "start": 1500,
+              "end": 1989
+            },
+            {
+              "start": 1990,
+              "end": 2090
+            }
+          ],
+          "parent": "s1",
+          "relation": "implication"
+        }
+      ]
+    },
+    "a_method_for_obtaining_digital_signatures_and_public_key_cryptosystems.bnitz": {
+      "version": 3,
+      "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+      "text": "An encryption method is presented with the novel property that publicly revealing an encryption key does not thereby reveal the corresponding decryption key. This has two important consequences: \n\n1. Couriers or other secure means are not needed to transmit keys, since a message can be enciphered using an encryption key publicly revealed by the intended recipient. Only he can decipher the message, since only he knows the corresponding decryption key. \n\n2. A message can be “signed” using a privately held decryption key. Anyone can verify this signature using the corresponding publicly revealed encryption key. Signatures cannot be forged, and a signer cannot later deny the validity of his signature. This has obvious applications in “electronic mail” and “electronic funds transfer” systems. \n\nA message is encrypted by representing it as a number M, raising M to a publicly specified power e, and then taking the remainder when the result is divided by the publicly specified product, n, of two large secret prime numbers p and q. Decryption is similar; only a different, secret, power d is used, where e · d ≡ 1 (mod (p − 1) · (q − 1)). The security of the system rests in part on the difficulty of factoring the published divisor, n.",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 158,
+          "highlights": [
+            {
+              "start": 0,
+              "end": 158
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "start": 197,
+          "end": 455,
+          "highlights": [
+            {
+              "start": 197,
+              "end": 262
+            },
+            {
+              "start": 264,
+              "end": 454
+            }
+          ],
+          "parent": "s1",
+          "relation": "implication"
+        },
+        {
+          "id": "s3",
+          "start": 457,
+          "end": 800,
+          "highlights": [
+            {
+              "start": 457,
+              "end": 615
+            },
+            {
+              "start": 616,
+              "end": 798
+            }
+          ],
+          "parent": "s1",
+          "relation": "implication"
+        },
+        {
+          "id": "s4",
+          "start": 801,
+          "end": 1146,
+          "highlights": [
+            {
+              "start": 801,
+              "end": 1146
+            }
+          ],
+          "parent": "s1",
+          "relation": "method"
+        },
+        {
+          "id": "s5",
+          "start": 1146,
+          "end": 1243,
+          "highlights": [
+            {
+              "start": 1146,
+              "end": 1243
+            }
+          ],
+          "parent": "s1",
+          "relation": "scope"
+        }
+      ],
+      "author": "R. Rivest et al.",
+      "year": 1978,
+      "source": "https://people.csail.mit.edu/rivest/Rsapaper.pdf#page=1"
+    },
+    "ironies_of_automation.bnitz": {
+      "version": 3,
+      "title": "Ironies of Automation",
+      "text": "This paper discusses the ways in which automation of industrial processes may expand rather than eliminate problems with the human operator. Some comments will be made on methods of alleviating these problems within the \"classic' approach of leaving the operator with responsibility for abnormal conditions, and on the potential for continued use of the human operator for on-line decision-making within human-computer collaboration. ",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "highlights": [
+            {
+              "start": 39,
+              "end": 141
+            }
+          ],
+          "start": 39,
+          "end": 141
+        },
+        {
+          "id": "s2",
+          "parent": "s1",
+          "relation": "implication",
+          "highlights": [
+            {
+              "start": 171,
+              "end": 308
+            }
+          ],
+          "start": 171,
+          "end": 308
+        },
+        {
+          "id": "s3",
+          "parent": "s1",
+          "relation": "implication",
+          "highlights": [
+            {
+              "start": 319,
+              "end": 434
+            }
+          ],
+          "start": 319,
+          "end": 434
+        }
+      ],
+      "author": "L. Bainbridge",
+      "year": 1983,
+      "source": "https://www.sciencedirect.com/science/article/pii/0005109883900468"
+    },
+    "finding_structure_in_time.bnitz": {
+      "version": 3,
+      "title": "Finding Structure in Time",
+      "text": "Time underlies many interesting human behaviors. Thus, the question of how to represent time in connectionist models is very important. One approach is to represent time implicitly by its effects on processing rather than explicitly (as in a spatial representation). The current report develops a proposal along these lines first described by Jordan (1986) which involves the use of recurrent links in order to provide networks with a dynamic memory. In this approach, hidden unit patterns are fed back to themselves: the internal representations which develop thus reflect task demands in the context of prior internal states. A set of simulations is reported which range from relatively simple problems (temporal version of XOR) to discovering syntactic/semantic features for words. The networks are able to learn interesting internal representations which incorporate task demands with memory demands: indeed, in this approach the notion of memory is inextricably bound up with task processing. These representations reveal a rich structure, which allows them to be highly context-dependent, while also expressing generalizations across classes of items. These representations suggest a method for representing lexical categories and the type/token distinction.\n\n",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 372,
+          "end": 450,
+          "highlights": [
+            {
+              "start": 136,
+              "end": 356
+            },
+            {
+              "start": 372,
+              "end": 450
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "start": 998,
+          "end": 1157,
+          "highlights": [
+            {
+              "start": 628,
+              "end": 784
+            },
+            {
+              "start": 998,
+              "end": 1157
+            }
+          ],
+          "parent": "s1",
+          "relation": "evidence"
+        },
+        {
+          "id": "s4",
+          "start": 1158,
+          "end": 1264,
+          "highlights": [
+            {
+              "start": 1158,
+              "end": 1264
+            }
+          ],
+          "parent": "s2",
+          "relation": "implication"
+        },
+        {
+          "id": "s5",
+          "start": 71,
+          "end": 116,
+          "highlights": [
+            {
+              "start": 71,
+              "end": 116
+            }
+          ],
+          "parent": "s1",
+          "relation": "problem"
+        },
+        {
+          "id": "s7",
+          "start": 469,
+          "end": 628,
+          "highlights": [
+            {
+              "start": 469,
+              "end": 628
+            }
+          ],
+          "parent": "s1",
+          "relation": "method"
+        }
+      ],
+      "author": "J. Elman",
+      "year": 1990,
+      "source": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1402_1"
+    },
+    "collective_dynamics_of_small_world_networks.bnitz": {
+      "version": 3,
+      "title": "Collective Dynamics of ‘Small-World’ Networks",
+      "text": "Networks of coupled dynamical systems have been used to model biological oscillators, Josephson junction arrays, excitable media, neural networks, spatial games, genetic control networks and many other self-organizing systems. Ordinarily, the connection topology is assumed to be either completely regular or completely random. But many biological, technological and social networks lie somewhere between these two extremes. Here we explore simple models of networks that can be tuned through this middle ground: regular networks ‘rewired’ to introduce increasing amounts of disorder. We find that these systems can be highly clustered, like regular lattices, yet have small characteristic path lengths, like random graphs. We call them ‘small-world’ networks, by analogy with the small-world phenomenon (popularly known as six degrees of separation). The neural network of the worm Caenorhabditis elegans, the power grid of the western United States, and the collaboration graph of film actors are shown to be small-world networks. Models of dynamical systems with small-world coupling display enhanced signal-propagation speed, computational power, and synchronizability. In particular, infectious diseases spread more easily in small-world networks than in regular lattices.",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 585,
+          "end": 723,
+          "highlights": [
+            {
+              "start": 585,
+              "end": 723
+            },
+            {
+              "start": 724,
+              "end": 851
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "start": 425,
+          "end": 584,
+          "highlights": [
+            {
+              "start": 425,
+              "end": 584
+            }
+          ],
+          "parent": "s1",
+          "relation": "method"
+        },
+        {
+          "id": "s2",
+          "start": 852,
+          "end": 1033,
+          "highlights": [
+            {
+              "start": 852,
+              "end": 1033
+            }
+          ],
+          "parent": "s1",
+          "relation": "evidence"
+        },
+        {
+          "id": "s3",
+          "start": 1033,
+          "end": 1277,
+          "highlights": [
+            {
+              "start": 1033,
+              "end": 1173
+            },
+            {
+              "start": 1174,
+              "end": 1277
+            }
+          ],
+          "parent": "s1",
+          "relation": "implication"
+        },
+        {
+          "id": "s5",
+          "start": 227,
+          "end": 425,
+          "highlights": [
+            {
+              "start": 227,
+              "end": 425
+            }
+          ],
+          "parent": "s1",
+          "relation": "problem"
+        }
+      ],
+      "author": "D. Watts and S. Strogatz",
+      "year": 1998,
+      "source": "https://doi.org/10.1038/30918"
+    },
+    "bitcoin_a_peer_to_peer_electronic_cash_system.bnitz": {
+      "version": 3,
+      "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+      "text": "A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution. Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work. The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power. As long as a majority of CPU power is controlled by nodes that are not cooperating to attack the network, they'll generate the longest chain and outpace attackers. The network itself requires minimal structure. Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 321,
+          "end": 403,
+          "highlights": [
+            {
+              "start": 321,
+              "end": 403
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "start": 0,
+          "end": 320,
+          "highlights": [
+            {
+              "start": 0,
+              "end": 218
+            },
+            {
+              "start": 223,
+              "end": 320
+            }
+          ],
+          "parent": "s1",
+          "relation": "problem"
+        },
+        {
+          "id": "s3",
+          "start": 404,
+          "end": 720,
+          "highlights": [
+            {
+              "start": 404,
+              "end": 720
+            }
+          ],
+          "parent": "s1",
+          "relation": "method"
+        },
+        {
+          "id": "s4",
+          "start": 721,
+          "end": 884,
+          "highlights": [
+            {
+              "start": 721,
+              "end": 884
+            }
+          ],
+          "parent": "s3",
+          "relation": "scope"
+        }
+      ],
+      "author": "S. Nakamoto",
+      "year": 2008,
+      "source": "https://bitcoin.org/bitcoin.pdf"
+    },
+    "attention_is_all_you_need.bnitz": {
+      "version": 3,
+      "title": "Attention Is All You Need",
+      "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 239,
+          "end": 393,
+          "highlights": [
+            {
+              "start": 239,
+              "end": 393
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "start": 0,
+          "end": 238,
+          "highlights": [
+            {
+              "start": 0,
+              "end": 238
+            }
+          ],
+          "parent": "s1",
+          "relation": "background"
+        },
+        {
+          "id": "s5",
+          "start": 394,
+          "end": 562,
+          "highlights": [
+            {
+              "start": 394,
+              "end": 562
+            },
+            {
+              "start": 563,
+              "end": 973
+            }
+          ],
+          "parent": "s1",
+          "relation": "evidence"
+        },
+        {
+          "id": "s8",
+          "start": 973,
+          "end": 1136,
+          "highlights": [
+            {
+              "start": 973,
+              "end": 1136
+            }
+          ],
+          "parent": "s1",
+          "relation": "evidence"
+        }
+      ],
+      "author": "A. Vaswani et al.",
+      "year": 2017,
+      "source": "https://arxiv.org/abs/1706.03762"
+    },
+    "semantic_primitives_fifty_years_later.bnitz": {
+      "version": 3,
+      "title": "“Semantic Primitives”, Fifty Years Later",
+      "text": "Are there any concepts that all human beings share? Three hundred years ago Leibniz was convinced that there are indeed such concepts and that they can be identified by trial and error. He called this hypothetical set “the alphabet of human thoughts”. Gradually, however, the idea faded from philosophical discourse and eventually it was largely forgotten. It was revived in the early 1960s by the Polish linguist Andrzej Bogusławski.\n\nA few years later it was taken up in my own work and in 1972 in my book “Semantic Primitives” a first hypothetical set of “universal semantic primitives” was actually proposed. It included 14 elements. Following my emigration to Australia more and more linguists joined the testing of the proposed set against an increasing range of languages and domains. As a result, from mid 1980s the set steadily grew.\n\nThe expansion stopped in 2014, when the number stabilised at 65, and when Cliff Goddard and I reached the conclusion that this is the full set. This paper reviews the developments which have taken place over the last 50 years. It reaffirms our belief that we have identified, in full, the shared “alphabet of human thoughts”. It also examines the recurring claim that one of these primes, HAVE PARTS, is not universal.\n\nFurther, the paper argues that there is not only a shared “alphabet of human thoughts” but a shared mental language, “Basic Human”, with a specifiable vocabulary and grammar. It points out that the stakes are high, because what is at issue is not only “the psychic unity of humankind” (Boas 1911) but also the possibility of a “universal human community of communication” (Apel 1972).\n\nThe paper contends that “Basic Human” can provide a secure basis for a non-Anglocentric global discourse about questions that concern us all, such as global ethics, the earth and its future, and the health and well-being of all people on earth.",
+      "core": "s1",
+      "spans": [
+        {
+          "id": "s1",
+          "start": 1264,
+          "end": 1438,
+          "highlights": [
+            {
+              "start": 844,
+              "end": 987
+            },
+            {
+              "start": 1264,
+              "end": 1438
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "start": 0,
+          "end": 51,
+          "highlights": [
+            {
+              "start": 0,
+              "end": 51
+            }
+          ],
+          "parent": "s1",
+          "relation": "problem"
+        },
+        {
+          "id": "s3",
+          "start": 52,
+          "end": 842,
+          "highlights": [
+            {
+              "start": 52,
+              "end": 434
+            },
+            {
+              "start": 436,
+              "end": 842
+            }
+          ],
+          "parent": "s1",
+          "relation": "background"
+        },
+        {
+          "id": "s4",
+          "start": 1650,
+          "end": 1894,
+          "highlights": [
+            {
+              "start": 1650,
+              "end": 1894
+            }
+          ],
+          "parent": "s1",
+          "relation": "implication"
+        }
+      ],
+      "author": "A. Wierzbicka",
+      "year": 2021,
+      "source": "https://journals.rudn.ru/linguistics/article/view/26795#abstract",
+      "abstractLicense": "https://creativecommons.org/licenses/by-nc/4.0/"
+    }
+  }
+}

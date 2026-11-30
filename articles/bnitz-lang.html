@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="BNITZ is a visual notation for navigating scientific literature.">
+  <title>BNITZ: a visual notation for scientific arguments · BNITZ</title>
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <script defer src="https://cdn.jsdelivr.net/gh/enricobottazzi/bnitz@8edb443a88c1039a02dfb4181efbe2982cbf1991/lang/model.js"
+    integrity="sha384-fJ7ar/pon2ztRPfq2/m790RO9LfZqT+SUH5RYABmJCXDNkZf0K1gj9XmEsiFN+oz" crossorigin="anonymous"></script>
+  <script id="bnitz-view" defer src="https://cdn.jsdelivr.net/gh/enricobottazzi/bnitz@8edb443a88c1039a02dfb4181efbe2982cbf1991/lang/view.js"
+    integrity="sha384-Wrs1kptfm751chRN7Qxe1nn0aBviSMwB+0SRfnhZHkyWUqT9U9VPJ51DCOhn0N7P" crossorigin="anonymous"></script>
+  <script type="module" src="bnitz-lang.js?v=2"></script>
+</head>
+<body>
+  <main class="article-page lang-page">
+    <article>
+      <header class="article-heading">
+        <h1>BNITZ: a visual notation for scientific arguments</h1>
+        <div>E. Bottazzi · <time datetime="2026">2026</time></div>
+        <nav class="reader-links" aria-label="BNITZ Lang links">
+          <span role="link" aria-label="Chrome extension" aria-disabled="true">
+            <img src="../media/chrome.svg" alt="" width="16" height="16">
+          </span>
+          <a href="https://github.com/enricobottazzi/bnitz" target="_blank" rel="noopener noreferrer" aria-label="BNITZ on GitHub">
+            <img src="../media/github.svg" alt="" width="16" height="16">
+          </a>
+          <a href="../" aria-label="Home">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9"/>
+            </svg>
+          </a>
+        </nav>
+      </header>
+      <p class="lang-status" role="status" hidden></p>
+      <div class="lang-reader" hidden>
+        <div class="lang-text"></div>
+        <div>
+          <div class="lang-map" role="group" aria-label="BNITZ article map"></div>
+          <p class="lang-definition" role="status"></p>
+        </div>
+      </div>
+    </article>
+    <details id="other-examples" hidden>
+      <summary>Examples of BNITZ Lang</summary>
+      <ul class="lang-examples"></ul>
+      <article id="selected-example" aria-labelledby="example-title" hidden>
+        <header class="article-heading">
+          <h2 id="example-title"></h2>
+          <div id="example-metadata"></div>
+        </header>
+        <div class="lang-reader">
+          <div class="lang-text"></div>
+          <div>
+            <div class="lang-map" role="group" aria-label="BNITZ example map"></div>
+            <p class="lang-definition" role="status"></p>
+          </div>
+        </div>
+      </article>
+    </details>
+  </main>
+</body>
+</html>

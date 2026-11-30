@@ -1,0 +1,173 @@
+const viewURL = document.querySelector('#bnitz-view').src;
+const articleReader = document.querySelector('.lang-reader');
+const otherExamples = document.querySelector('#other-examples');
+const exampleList = otherExamples.querySelector('ul');
+const selectedExample = document.querySelector('#selected-example');
+const exampleTitle = document.querySelector('#example-title');
+const exampleMetadata = document.querySelector('#example-metadata');
+
+function paintText(container, article) {
+  const marks = new Map();
+  const fragment = document.createDocumentFragment();
+  const ranges = article.spans.flatMap(planet =>
+    BNITZModel.highlights(planet).map(range => ({...range, id: planet.id})));
+  let offset = 0;
+  for (const part of article.text.split(/(\r?\n[ \t]*(?:\r?\n)+)/)) {
+    const end = offset + part.length;
+    if (part.trim()) {
+      const paragraph = document.createElement('p');
+      const local = ranges.filter(range => range.start < end && range.end > offset).map(range => ({
+        ...range,
+        start: Math.max(0, range.start - offset),
+        end: Math.min(part.length, range.end - offset),
+      }));
+      BNITZView.paintText(paragraph, part, local, (mark, matches) => marks.set(mark, matches));
+      fragment.append(paragraph);
+    }
+    offset = end;
+  }
+  container.replaceChildren(fragment);
+  return marks;
+}
+
+function createReader(reader, definitions, filterId) {
+  const text = reader.querySelector('.lang-text');
+  const map = reader.querySelector('.lang-map');
+  const definition = reader.querySelector('.lang-definition');
+  let marks;
+  let selected;
+  let hovered;
+
+  function highlight() {
+    const ids = new Set(hovered ? marks.get(hovered).map(range => range.id) : selected ? [selected.id] : []);
+    BNITZView.select(map, ...ids);
+    for (const [mark, ranges] of marks) {
+      mark.classList.toggle('is-highlighted', ranges.some(range => ids.has(range.id)));
+    }
+  }
+
+  function select(planet) {
+    selected = selected === planet ? null : planet;
+    hovered = null;
+    definition.textContent = selected ? `${BNITZModel.label(selected)} — ${definitions[selected.relation ?? 'core']}` : '';
+    highlight();
+  }
+
+  function hover(mark) {
+    if (mark === hovered) return;
+    hovered = mark;
+    highlight();
+  }
+
+  text.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'touch') hover(event.target.closest('mark'));
+  });
+  text.addEventListener('pointerleave', () => hover(null));
+  map.addEventListener('pointerdown', event => {
+    if (event.target.closest('.planet')) event.preventDefault();
+  });
+  reader.addEventListener('keydown', event => {
+    if (event.key === 'Escape') select(null);
+  });
+  return article => {
+    selected = hovered = null;
+    definition.textContent = '';
+    marks = paintText(text, article);
+    const drawing = document.createDocumentFragment();
+    BNITZView.map(drawing, article, select, filterId);
+    // Resolve the upstream renderer's relative icon URLs against its own script.
+    for (const image of drawing.querySelectorAll('image')) {
+      image.setAttribute('href', new URL(image.getAttribute('href'), viewURL).href);
+    }
+    for (const planet of article.spans) {
+      if (planet.highlights?.length === 0) {
+        drawing.querySelector(`[data-id="${CSS.escape(planet.id)}"]`).setAttribute('aria-label', BNITZModel.label(planet));
+      }
+    }
+    map.replaceChildren(drawing);
+  };
+}
+
+function addExample(name, article) {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  const url = new URL(location.href);
+  url.searchParams.set('paper', name);
+  url.hash = '';
+  link.href = url.href;
+  link.className = 'reading';
+  const title = document.createElement('span');
+  title.textContent = article.title;
+  const author = document.createElement('span');
+  author.textContent = article.author;
+  const year = document.createElement('time');
+  year.dateTime = year.textContent = article.year;
+  link.append(title, author, year);
+  item.append(link);
+  exampleList.append(item);
+  return link;
+}
+
+async function load() {
+  if (typeof BNITZView === 'undefined') throw new Error('Could not load the BNITZ renderer.');
+  const response = await fetch(new URL('bnitz-lang.json', import.meta.url));
+  if (!response.ok) throw new Error('Could not load the BNITZ article.');
+  const {article, definitions, examples} = await response.json();
+  const paintArticle = createReader(articleReader, definitions, 'article-planet-lime');
+  const paintExample = createReader(selectedExample.querySelector('.lang-reader'), definitions, 'example-planet-lime');
+  paintArticle(article);
+  articleReader.hidden = false;
+
+  const links = new Map();
+  let currentLink;
+  function showExample() {
+    const name = new URLSearchParams(location.search).get('paper');
+    const link = links.get(name);
+    selectedExample.hidden = !link;
+    if (!link || link !== currentLink) currentLink?.removeAttribute('aria-current');
+    if (!link) {
+      currentLink = undefined;
+      return;
+    }
+
+    otherExamples.open = true;
+    if (link !== currentLink) {
+      const example = examples[name];
+      link.setAttribute('aria-current', 'true');
+      exampleTitle.textContent = example.title;
+      const year = document.createElement('time');
+      year.dateTime = year.textContent = example.year;
+      exampleMetadata.replaceChildren(example.author, ' · ', year);
+      if (example.source) {
+        const source = document.createElement('a');
+        source.textContent = 'source';
+        source.href = example.source;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        exampleMetadata.append(' · ', source);
+      }
+      paintExample(example);
+      currentLink = link;
+    }
+  }
+
+  for (const [name, example] of Object.entries(examples)) {
+    const link = addExample(name, example);
+    links.set(name, link);
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, '', link.href);
+      showExample();
+    });
+  }
+  otherExamples.hidden = false;
+  window.addEventListener('popstate', showExample);
+  showExample();
+}
+
+load().catch(() => {
+  const status = document.querySelector('.lang-status');
+  status.textContent = 'Could not load the BNITZ article.';
+  status.hidden = false;
+});
