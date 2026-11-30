@@ -1,5 +1,6 @@
 const list = document.querySelector('.readings-list');
 const rows = [...list.querySelectorAll('.reading')];
+const previews = document.querySelector('.previews');
 const portraitToggle = document.querySelector('button[aria-controls="inspirations-scene"]');
 const inspirations = document.querySelector('.inspirations-scene');
 const portraitItems = document.querySelector('#people');
@@ -8,6 +9,7 @@ const highlight = document.querySelector('#portrait-highlight');
 const outline = document.querySelector('#active-outline');
 const caption = document.querySelector('.portrait-name');
 let pinned = null;
+let pointerPreview = false;
 let hoveredItem = null;
 let focusedItem = null;
 let selectedItem = null;
@@ -77,26 +79,32 @@ document.addEventListener('pointerdown', event => {
 });
 renderPortrait();
 
-function show(selected) {
+function show(selected, fromPointer = false) {
+  pointerPreview = fromPointer;
   inspirations.hidden = selected !== portraitToggle;
   if (inspirations.hidden) clearPortrait();
   portraitToggle.setAttribute('aria-expanded', String(!inspirations.hidden));
   for (const row of rows) {
-    document.getElementById(row.getAttribute('aria-controls')).hidden = row !== selected;
+    const active = row === selected;
+    row.classList.toggle('is-previewed', active);
+    document.getElementById(row.getAttribute('aria-controls')).hidden = !active;
   }
 }
 
 for (const row of rows) {
   row.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') show(row);
+    if (event.pointerType === 'mouse') show(row, true);
   });
   row.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') show(pinned);
+    if (event.pointerType === 'mouse' && !previews.contains(event.relatedTarget)) show(pinned);
   });
   row.addEventListener('focus', () => {
     if (row.matches(':focus-visible')) show(row);
   });
 }
+previews.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && pointerPreview) show(pinned);
+});
 list.addEventListener('focusout', event => {
   if (!list.contains(event.relatedTarget)) show(pinned);
 });

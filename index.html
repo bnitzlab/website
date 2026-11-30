@@ -33,7 +33,7 @@
     </div>
   </header>
   <main>
-    <ul class="readings-list" aria-label="Projects">
+    <ul class="readings-list" aria-label="Projects and articles">
       <li>
         <a class="reading" href="https://bnitz.org/" target="_blank" rel="noopener" aria-controls="lang-frame"><span>BNITZ Lang</span><time datetime="2026">2026</time></a>
       </li>
@@ -42,6 +42,9 @@
       </li>
       <li>
         <a class="reading" href="https://enricobottazzi.github.io/langprint-bench/" target="_blank" rel="noopener" aria-controls="print-frame"><span>LangPrint Bench</span><time datetime="2026">2026</time></a>
+      </li>
+      <li>
+        <a class="reading" href="articles/fhe.html" aria-controls="fhe-frame"><span>FHE notation</span><time datetime="2026">2026</time></a>
       </li>
     </ul>
     <div class="previews">
@@ -117,6 +120,21 @@
           <div class="book-page" lang="it"><small>Italiano</small><p>Quando avevo otto anni, i poliziotti distrussero la stampante di mio padre.</p></div>
         </div>
         <figcaption>Cory Doctorow, <i>Printcrime</i></figcaption>
+      </figure>
+      <figure class="preview" id="fhe-frame" aria-label="Homomorphic evaluation equation" hidden>
+        <math display="block">
+          <mi>f</mi><mo>(</mo>
+          <mover><mover accent="true"><mi>x</mi><mo stretchy="false">→</mo></mover><mo>∨</mo></mover>
+          <mo>)</mo>
+          <mo>=</mo>
+          <mover>
+            <mover accent="true">
+              <mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+              <mo class="expression-arrow" stretchy="false">→</mo>
+            </mover>
+            <mo>∨</mo>
+          </mover>
+        </math>
       </figure>
     </div>
   </main>
