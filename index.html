@@ -7,8 +7,8 @@
   <meta name="description" content="An R&amp;D lab studying how notation shapes thought">
   <title>BNITZ</title>
   <link rel="icon" href="media/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=25">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <header class="sidebar">
@@ -34,7 +34,7 @@
       </a>
     </div>
   </header>
-  <main>
+  <main class="home">
     <ul class="readings-list" aria-label="Projects and articles">
       <li>
         <a class="reading" href="articles/bnitz-lang.html" aria-controls="lang-frame"><span>BNITZ Lang</span><time datetime="2026">2026</time></a>
@@ -50,6 +50,10 @@
       </li>
     </ul>
     <div class="previews">
+      <div class="preview-navigation" hidden>
+        <button class="previous-preview" type="button" aria-label="Previous preview">&lt;</button>
+        <button class="next-preview" type="button" aria-label="Next preview">&gt;</button>
+      </div>
       <figure id="inspirations-scene" class="inspirations-scene" hidden>
         <svg class="table-drawing" viewBox="0 0 1774 887" role="group" aria-label="BNITZ inspirations at Leibniz’s drafting table">
           <defs>
@@ -75,30 +79,18 @@
           </g>
           <g id="people">
             <!-- ca. 1675 estimates the period of the notation experiments. This sheet's exact date remains unconfirmed. -->
-            <a href="https://commons.wikimedia.org/wiki/File:Leibniz_Manuscript_of_integral_and_differential_notation.png" target="_blank" rel="noopener" aria-label="Manuscript of Integral and Differential Notation · Gottfried Wilhelm Leibniz · ca. 1675">
-              <use href="media/inspirations.svg#leibniz-manuscript"/>
-            </a>
-            <a href="https://web.mit.edu/allanmc/www/whorf.scienceandlinguistics.pdf" target="_blank" rel="noopener" aria-label="Science and Linguistics · Benjamin Lee Whorf · 1940">
-              <use href="media/inspirations.svg#paper-stack"/>
-            </a>
+            <use class="portrait-object" href="media/inspirations.svg#leibniz-manuscript" tabindex="0" role="button" aria-label="Manuscript of Integral and Differential Notation · Gottfried Wilhelm Leibniz · ca. 1675"/>
+            <use class="portrait-object" href="media/inspirations.svg#paper-stack" tabindex="0" role="button" aria-label="Science and Linguistics · Benjamin Lee Whorf · 1940"/>
             <use href="media/inspirations.svg#wolfram" tabindex="0" role="button" aria-label="Stephen Wolfram"/>
-            <a href="https://www.stephenwolfram.com/publications/mathematical-notation-past-future/" target="_blank" rel="noopener" aria-label="Mathematical Notation: Past and Future · Stephen Wolfram · 2000" aria-description="Wolfram’s MacBook">
-              <use href="media/inspirations.svg#wolfram-laptop"/>
-            </a>
+            <use class="portrait-object" href="media/inspirations.svg#wolfram-laptop" tabindex="0" role="button" aria-label="Mathematical Notation: Past and Future · Stephen Wolfram · 2000" aria-description="Wolfram’s MacBook"/>
             <use href="media/inspirations.svg#sapir" tabindex="0" role="button" aria-label="Edward Sapir"/>
             <use href="media/inspirations.svg#whorf" tabindex="0" role="button" aria-label="Benjamin Lee Whorf"/>
             <use href="media/inspirations.svg#chiang" tabindex="0" role="button" aria-label="Ted Chiang"/>
-            <a href="https://raley.english.ucsb.edu/wp-content/uploads/Reading/Chiang-story.pdf" target="_blank" rel="noopener" aria-label="Story of Your Life · Ted Chiang · 1998">
-              <use href="media/inspirations.svg#chiang-book"/>
-            </a>
+            <use class="portrait-object" href="media/inspirations.svg#chiang-book" tabindex="0" role="button" aria-label="Story of Your Life · Ted Chiang · 1998"/>
             <use href="media/inspirations.svg#victor" tabindex="0" role="button" aria-label="Bret Victor"/>
-            <a href="https://worrydream.com/MediaForThinkingTheUnthinkable/" target="_blank" rel="noopener" aria-label="Media for Thinking the Unthinkable · Bret Victor · 2013">
-              <use href="media/inspirations.svg#victor-laptop"/>
-            </a>
+            <use class="portrait-object" href="media/inspirations.svg#victor-laptop" tabindex="0" role="button" aria-label="Media for Thinking the Unthinkable · Bret Victor · 2013"/>
             <use href="media/inspirations.svg#leibniz" tabindex="0" role="button" aria-label="Gottfried Wilhelm Leibniz"/>
-            <a href="https://archive.org/details/ita-bnc-mag-00000844-001/page/n30/mode/2up" target="_blank" rel="noopener" aria-label="Dissertatio de Arte Combinatoria · Gottfried Wilhelm Leibniz · 1666">
-              <use href="media/inspirations.svg#combinatoria-book"/>
-            </a>
+            <use class="portrait-object" href="media/inspirations.svg#combinatoria-book" tabindex="0" role="button" aria-label="Dissertatio de Arte Combinatoria · Gottfried Wilhelm Leibniz · 1666"/>
           </g>
         </svg>
         <figcaption class="portrait-name"></figcaption>

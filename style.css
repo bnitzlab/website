@@ -58,15 +58,22 @@ main {
   margin-inline-start: calc(-1 * var(--reader-gap));
   padding-inline-start: var(--reader-gap);
 }
+.previews > :is(.preview, .inspirations-scene) {
+  display: grid;
+  width: min(100%, 350px);
+  aspect-ratio: 20 / 21;
+  align-content: center;
+  margin-inline: auto;
+}
 .table-drawing { display: block; width: 100%; height: auto; }
 .marker-color { flood-color: var(--lime); }
 #people > * { fill: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 @media (pointer: coarse) {
-  #people > a > use { stroke: transparent; stroke-width: 18px; }
+  #people > .portrait-object { stroke: transparent; stroke-width: 18px; }
 }
-.portrait-name { margin-top: 6px; padding: 1px 0; min-height: calc(1.35em + 2px); }
+.portrait-name { margin-top: 6px; padding: 1px 0; min-height: calc(2.7em + 2px); }
 .portrait-name:empty { visibility: hidden; }
-.preview { display: grid; justify-items: center; gap: 6px; }
+.preview { justify-items: center; gap: 6px; }
 #lang-frame img, .portrait, #face-frame figcaption { width: min(100%, 350px); }
 #lang-frame img, .portrait { display: block; height: auto; }
 /* Show only the portrait area above the original labels. */
@@ -182,12 +189,32 @@ main {
 }
 @media (max-width: 600px) {
   body { --page-top: 32px; --reader-gap: 14px; }
-  main { padding-top: 148px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home { padding-top: 148px; }
   .lang-reader { grid-template-columns: minmax(0, 1fr); }
   .lang-page .lang-definition { margin-top: 4px; }
   .lang-examples a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; }
   .lang-examples a > :first-child { grid-column: 1 / -1; }
   .reading { gap: 14px; }
-  .print-edition { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
-  .print-pages { grid-column: 1 / -1; grid-row: 2; justify-content: start; }
+}
+@media (max-width: 600px), (hover: none) {
+  .home { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .previews {
+    --preview-arrow-height: 44px;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .inspirations-scene { margin-block-start: var(--preview-arrow-height); }
+  /* The main orbit sits 4.3% right of the image midpoint. */
+  #lang-frame img { transform: translateX(-4.3%); }
+  .preview-navigation { display: flex; justify-content: center; }
+  .preview-navigation button {
+    min-width: 44px;
+    min-height: var(--preview-arrow-height);
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: 12px/1 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+  }
 }

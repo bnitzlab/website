@@ -1,6 +1,9 @@
 const list = document.querySelector('.readings-list');
 const rows = [...list.querySelectorAll('.reading')];
 const previews = document.querySelector('.previews');
+const mobileLayout = window.matchMedia('(max-width: 600px), (hover: none)');
+const previewNavigation = previews.querySelector('.preview-navigation');
+const articlePreviews = rows.map(row => [row, document.getElementById(row.getAttribute('aria-controls'))]);
 const portraitToggle = document.querySelector('button[aria-controls="inspirations-scene"]');
 const inspirations = document.querySelector('.inspirations-scene');
 const portraitItems = document.querySelector('#people');
@@ -9,6 +12,7 @@ const highlight = document.querySelector('#portrait-highlight');
 const outline = document.querySelector('#active-outline');
 const caption = document.querySelector('.portrait-name');
 let pinned = null;
+let mobileIndex = 0;
 let pointerPreview = false;
 let hoveredItem = null;
 let focusedItem = null;
@@ -19,8 +23,7 @@ function renderPortrait() {
   caption.textContent = item?.getAttribute('aria-label') || '';
   highlight.setAttribute('visibility', item ? 'visible' : 'hidden');
   if (item) {
-    const shape = item.querySelector('use') || item;
-    const path = shape.getAttribute('href');
+    const path = item.getAttribute('href');
     outline.setAttribute('href', path);
     if (path.endsWith('#leibniz')) highlight.removeAttribute('mask');
     else highlight.setAttribute('mask', 'url(#behind-leibniz)');
@@ -40,7 +43,7 @@ function toggleItem(item) {
   renderPortrait();
 }
 
-for (const item of portraitItems.children) {
+for (const item of portraitButtons) {
   item.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
     hoveredItem = item;
@@ -59,17 +62,14 @@ for (const item of portraitItems.children) {
     focusedItem = null;
     renderPortrait();
   });
-}
-
-for (const button of portraitButtons) {
-  button.addEventListener('click', () => {
+  item.addEventListener('click', () => {
     focusedItem = null;
-    toggleItem(button);
+    toggleItem(item);
   });
-  button.addEventListener('keydown', event => {
+  item.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      if (!event.repeat) toggleItem(button);
+      if (!event.repeat) toggleItem(item);
     }
   });
 }
@@ -80,26 +80,43 @@ document.addEventListener('pointerdown', event => {
 renderPortrait();
 
 function show(selected, fromPointer = false) {
+  const isMobile = mobileLayout.matches;
+  if (!selected && isMobile) selected = rows[mobileIndex];
   pointerPreview = fromPointer;
   inspirations.hidden = selected !== portraitToggle;
+  previewNavigation.hidden = !isMobile || !inspirations.hidden;
   if (inspirations.hidden) clearPortrait();
   portraitToggle.setAttribute('aria-expanded', String(!inspirations.hidden));
-  for (const row of rows) {
+  for (const [row, preview] of articlePreviews) {
     const active = row === selected;
     row.classList.toggle('is-previewed', active);
-    document.getElementById(row.getAttribute('aria-controls')).hidden = !active;
+    if (isMobile && active) row.setAttribute('aria-current', 'true');
+    else row.removeAttribute('aria-current');
+    preview.hidden = !active;
   }
 }
 
+function movePreview(offset) {
+  mobileIndex = (mobileIndex + offset + rows.length) % rows.length;
+  show(pinned);
+}
+
+previewNavigation.querySelector('.previous-preview').addEventListener('click', () => movePreview(-1));
+previewNavigation.querySelector('.next-preview').addEventListener('click', () => movePreview(1));
+mobileLayout.addEventListener('change', () => show(pinned));
+show(pinned);
+
 for (const row of rows) {
   row.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') show(row, true);
+    if (!mobileLayout.matches && event.pointerType === 'mouse') show(row, true);
   });
   row.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !previews.contains(event.relatedTarget)) show(pinned);
+    if (!mobileLayout.matches && event.pointerType === 'mouse' && !previews.contains(event.relatedTarget)) {
+      show(pinned);
+    }
   });
   row.addEventListener('focus', () => {
-    if (row.matches(':focus-visible')) show(row);
+    if (!mobileLayout.matches && row.matches(':focus-visible')) show(row);
   });
 }
 previews.addEventListener('pointerleave', event => {
@@ -110,7 +127,7 @@ list.addEventListener('focusout', event => {
 });
 list.addEventListener('keydown', event => {
   // Restore the chosen panel before Tab looks for the next focus target.
-  if (event.key === 'Tab' && !event.shiftKey && event.target === rows.at(-1)) {
+  if (!mobileLayout.matches && event.key === 'Tab' && !event.shiftKey && event.target === rows.at(-1)) {
     show(pinned);
   }
 });
