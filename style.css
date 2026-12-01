@@ -204,8 +204,8 @@ main {
     padding-inline-start: 0;
   }
   .inspirations-scene { margin-block-start: var(--preview-arrow-height); }
-  /* The main orbit sits 4.3% right of the image midpoint. */
-  #lang-frame img { transform: translateX(-4.3%); }
+  /* Center the main orbit without painting outside the preview frame. */
+  #lang-frame img { width: 92%; justify-self: start; }
   .preview-navigation { display: flex; justify-content: center; }
   .preview-navigation button {
     min-width: 44px;

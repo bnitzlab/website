@@ -9,6 +9,7 @@ const inspirations = document.querySelector('.inspirations-scene');
 const portraitItems = document.querySelector('#people');
 const portraitButtons = portraitItems.querySelectorAll('[role="button"]');
 const highlight = document.querySelector('#portrait-highlight');
+const clippedHighlight = document.querySelector('#clipped-highlight');
 const outline = document.querySelector('#active-outline');
 const caption = document.querySelector('.portrait-name');
 let pinned = null;
@@ -27,6 +28,8 @@ function renderPortrait() {
     outline.setAttribute('href', path);
     if (path.endsWith('#leibniz')) highlight.removeAttribute('mask');
     else highlight.setAttribute('mask', 'url(#behind-leibniz)');
+    if (item.classList.contains('portrait-object')) clippedHighlight.removeAttribute('mask');
+    else clippedHighlight.setAttribute('mask', 'url(#without-carried-objects)');
   }
   for (const button of portraitButtons) {
     button.setAttribute('aria-pressed', String(button === selectedItem));
