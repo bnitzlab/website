@@ -134,7 +134,7 @@ function addExample(name, article) {
 
 async function load() {
   if (typeof BNITZView === 'undefined') throw new Error('Could not load the BNITZ Lang renderer.');
-  const response = await fetch(new URL('bnitz-lang.json?v=2', import.meta.url));
+  const response = await fetch(new URL('bnitz-lang.json?v=3', import.meta.url));
   if (!response.ok) throw new Error('Could not load the BNITZ Lang article.');
   const {article, definitions, examples} = await response.json();
   const paintArticle = createReader(articleReader, definitions, 'article-planet-lime');

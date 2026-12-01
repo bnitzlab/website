@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 .wordmark { font: 400 32px/1.2 Arial, Helvetica, sans-serif; display: block; width: fit-content; height: 45px; margin-inline-start: -2px; }
 .reader-links { position: absolute; top: 2px; right: 0; display: flex; align-items: center; gap: 8px; -webkit-user-select: none; user-select: none; }
 .reader-links button { color: inherit; background: transparent; border: 0; cursor: pointer; }
-.reader-links > :is(a, button, [role="link"]) { display: flex; padding: 6px 0 6px 8px; }
+.reader-links > :is(a, button) { display: flex; padding: 6px 0 6px 8px; }
 .tagline, main { font: 400 xx-small/135% Verdana, Geneva, Helvetica, Arial, sans-serif; }
 .tagline { margin-top: 2px; }
 .wordmark:focus-visible, .reader-links > :focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
@@ -146,16 +146,11 @@ main {
 .article-page figure { width: fit-content; max-width: 100%; margin: var(--article-spacing) auto; }
 .article-page figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .article-page .fhe-interface-figure { width: 540px; }
-.fhe-interface-figure img { width: 100%; object-fit: cover; }
-/* Show the slices above and below the blank band in the source image. */
-.fhe-interface-figure img:first-child { aspect-ratio: 1800 / 720; object-position: top; }
-.fhe-interface-figure img:nth-child(2) { aspect-ratio: 1800 / 228; object-position: bottom; }
 .article-page math { font-size: 12px; }
 .article-page math[display="block"] { font-size: 16px; }
 .article-page summary { width: fit-content; line-height: 1.35; cursor: pointer; }
 .article-page details[open] summary { margin-bottom: var(--article-spacing); }
 
-.lang-page .reader-links [aria-disabled="true"] img { filter: brightness(0); }
 .lang-reader {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
@@ -167,8 +162,7 @@ main {
 .lang-text mark.is-highlighted { background: var(--lime); }
 .lang-map { height: clamp(216px, 30svh, 300px); }
 .lang-map svg { display: block; width: 100%; height: 100%; }
-.lang-map :is(.orbit, .group-orbit) { position: static; stroke: var(--orbit); stroke-width: 1.25; fill: none; }
-.lang-map .orbit { border: 0; }
+.lang-map :is(.orbit, .group-orbit) { stroke: var(--orbit); stroke-width: 1.25; fill: none; }
 .lang-map .group-orbit { fill: white; }
 .lang-map .planet { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .lang-map .planet-face { fill: transparent; }

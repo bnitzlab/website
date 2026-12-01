@@ -80,7 +80,6 @@ for (const item of portraitButtons) {
 document.addEventListener('pointerdown', event => {
   if (!portraitItems.contains(event.target)) clearPortrait();
 });
-renderPortrait();
 
 function show(selected, fromPointer = false) {
   const isMobile = mobileLayout.matches;

@@ -27,65 +27,35 @@
         "parent": "s1",
         "relation": "background",
         "start": 0,
-        "end": 279,
-        "highlights": [
-          {
-            "start": 0,
-            "end": 279
-          }
-        ]
+        "end": 279
       },
       {
         "id": "s3",
         "parent": "s1",
         "relation": "problem",
         "start": 281,
-        "end": 481,
-        "highlights": [
-          {
-            "start": 281,
-            "end": 481
-          }
-        ]
+        "end": 481
       },
       {
         "id": "s4",
         "parent": "s1",
         "relation": "method",
         "start": 667,
-        "end": 894,
-        "highlights": [
-          {
-            "start": 667,
-            "end": 894
-          }
-        ]
+        "end": 894
       },
       {
         "id": "s6",
         "parent": "s1",
         "relation": "implication",
         "start": 1061,
-        "end": 1135,
-        "highlights": [
-          {
-            "start": 1061,
-            "end": 1135
-          }
-        ]
+        "end": 1135
       },
       {
         "id": "s8",
         "parent": "s1",
         "relation": "implication",
         "start": 1302,
-        "end": 1409,
-        "highlights": [
-          {
-            "start": 1302,
-            "end": 1409
-          }
-        ]
+        "end": 1409
       }
     ]
   },
@@ -109,12 +79,6 @@
           "id": "s1",
           "start": 532,
           "end": 756,
-          "highlights": [
-            {
-              "start": 532,
-              "end": 756
-            }
-          ],
           "parent": "s5",
           "relation": "background"
         },
@@ -122,12 +86,6 @@
           "id": "s2",
           "start": 756,
           "end": 844,
-          "highlights": [
-            {
-              "start": 756,
-              "end": 844
-            }
-          ],
           "parent": "s1",
           "relation": "scope"
         },
@@ -135,12 +93,6 @@
           "id": "s3",
           "start": 844,
           "end": 1008,
-          "highlights": [
-            {
-              "start": 844,
-              "end": 1008
-            }
-          ],
           "parent": "s5",
           "relation": "method"
         },
@@ -167,12 +119,6 @@
           "id": "s7",
           "start": 0,
           "end": 198,
-          "highlights": [
-            {
-              "start": 0,
-              "end": 198
-            }
-          ],
           "parent": "s5",
           "relation": "problem"
         },
@@ -251,12 +197,6 @@
           "id": "s3",
           "start": 1183,
           "end": 1311,
-          "highlights": [
-            {
-              "start": 1183,
-              "end": 1311
-            }
-          ],
           "parent": "s1",
           "relation": "evidence"
         },
@@ -288,13 +228,7 @@
         {
           "id": "s1",
           "start": 0,
-          "end": 158,
-          "highlights": [
-            {
-              "start": 0,
-              "end": 158
-            }
-          ]
+          "end": 158
         },
         {
           "id": "s2",
@@ -334,12 +268,6 @@
           "id": "s4",
           "start": 801,
           "end": 1146,
-          "highlights": [
-            {
-              "start": 801,
-              "end": 1146
-            }
-          ],
           "parent": "s1",
           "relation": "method"
         },
@@ -347,12 +275,6 @@
           "id": "s5",
           "start": 1146,
           "end": 1243,
-          "highlights": [
-            {
-              "start": 1146,
-              "end": 1243
-            }
-          ],
           "parent": "s1",
           "relation": "scope"
         }
@@ -369,12 +291,6 @@
       "spans": [
         {
           "id": "s1",
-          "highlights": [
-            {
-              "start": 39,
-              "end": 141
-            }
-          ],
           "start": 39,
           "end": 141
         },
@@ -382,12 +298,6 @@
           "id": "s2",
           "parent": "s1",
           "relation": "implication",
-          "highlights": [
-            {
-              "start": 171,
-              "end": 308
-            }
-          ],
           "start": 171,
           "end": 308
         },
@@ -395,12 +305,6 @@
           "id": "s3",
           "parent": "s1",
           "relation": "implication",
-          "highlights": [
-            {
-              "start": 319,
-              "end": 434
-            }
-          ],
           "start": 319,
           "end": 434
         }
@@ -451,12 +355,6 @@
           "id": "s4",
           "start": 1158,
           "end": 1264,
-          "highlights": [
-            {
-              "start": 1158,
-              "end": 1264
-            }
-          ],
           "parent": "s2",
           "relation": "implication"
         },
@@ -464,12 +362,6 @@
           "id": "s5",
           "start": 71,
           "end": 116,
-          "highlights": [
-            {
-              "start": 71,
-              "end": 116
-            }
-          ],
           "parent": "s1",
           "relation": "problem"
         },
@@ -477,12 +369,6 @@
           "id": "s7",
           "start": 469,
           "end": 628,
-          "highlights": [
-            {
-              "start": 469,
-              "end": 628
-            }
-          ],
           "parent": "s1",
           "relation": "method"
         }
@@ -516,12 +402,6 @@
           "id": "s6",
           "start": 425,
           "end": 584,
-          "highlights": [
-            {
-              "start": 425,
-              "end": 584
-            }
-          ],
           "parent": "s1",
           "relation": "method"
         },
@@ -529,12 +409,6 @@
           "id": "s2",
           "start": 852,
           "end": 1033,
-          "highlights": [
-            {
-              "start": 852,
-              "end": 1033
-            }
-          ],
           "parent": "s1",
           "relation": "evidence"
         },
@@ -559,12 +433,6 @@
           "id": "s5",
           "start": 227,
           "end": 425,
-          "highlights": [
-            {
-              "start": 227,
-              "end": 425
-            }
-          ],
           "parent": "s1",
           "relation": "problem"
         }
@@ -582,13 +450,7 @@
         {
           "id": "s1",
           "start": 321,
-          "end": 403,
-          "highlights": [
-            {
-              "start": 321,
-              "end": 403
-            }
-          ]
+          "end": 403
         },
         {
           "id": "s6",
@@ -611,12 +473,6 @@
           "id": "s3",
           "start": 404,
           "end": 720,
-          "highlights": [
-            {
-              "start": 404,
-              "end": 720
-            }
-          ],
           "parent": "s1",
           "relation": "method"
         },
@@ -624,12 +480,6 @@
           "id": "s4",
           "start": 721,
           "end": 884,
-          "highlights": [
-            {
-              "start": 721,
-              "end": 884
-            }
-          ],
           "parent": "s3",
           "relation": "scope"
         }
@@ -647,24 +497,12 @@
         {
           "id": "s1",
           "start": 239,
-          "end": 393,
-          "highlights": [
-            {
-              "start": 239,
-              "end": 393
-            }
-          ]
+          "end": 393
         },
         {
           "id": "s2",
           "start": 0,
           "end": 238,
-          "highlights": [
-            {
-              "start": 0,
-              "end": 238
-            }
-          ],
           "parent": "s1",
           "relation": "background"
         },
@@ -689,12 +527,6 @@
           "id": "s8",
           "start": 973,
           "end": 1136,
-          "highlights": [
-            {
-              "start": 973,
-              "end": 1136
-            }
-          ],
           "parent": "s1",
           "relation": "evidence"
         }
@@ -728,12 +560,6 @@
           "id": "s2",
           "start": 0,
           "end": 51,
-          "highlights": [
-            {
-              "start": 0,
-              "end": 51
-            }
-          ],
           "parent": "s1",
           "relation": "problem"
         },
@@ -758,12 +584,6 @@
           "id": "s4",
           "start": 1650,
           "end": 1894,
-          "highlights": [
-            {
-              "start": 1650,
-              "end": 1894
-            }
-          ],
           "parent": "s1",
           "relation": "implication"
         }
