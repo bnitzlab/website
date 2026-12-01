@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="BNITZ is a visual notation for navigating scientific literature.">
   <title>BNITZ: a visual notation for scientific arguments · BNITZ</title>
-  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=14">
+  <link rel="icon" href="../media/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=17">
   <script defer src="https://cdn.jsdelivr.net/gh/enricobottazzi/bnitz@8edb443a88c1039a02dfb4181efbe2982cbf1991/lang/model.js"
     integrity="sha384-fJ7ar/pon2ztRPfq2/m790RO9LfZqT+SUH5RYABmJCXDNkZf0K1gj9XmEsiFN+oz" crossorigin="anonymous"></script>
   <script id="bnitz-view" defer src="https://cdn.jsdelivr.net/gh/enricobottazzi/bnitz@8edb443a88c1039a02dfb4181efbe2982cbf1991/lang/view.js"
@@ -15,6 +15,12 @@
   <script type="module" src="bnitz-lang.js?v=2"></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <filter id="map-ink" color-interpolation-filters="sRGB">
+      <!-- Lift black to #333333. White and lime already have a full green channel. -->
+      <feColorMatrix values="1 -.2 0 0 .2  0 .8 0 0 .2  0 -.2 1 0 .2  0 0 0 1 0"/>
+    </filter>
+  </svg>
   <main class="article-page lang-page">
     <article>
       <header class="article-heading">
