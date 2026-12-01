@@ -7,7 +7,7 @@
   <meta name="description" content="An R&amp;D lab studying how notation shapes thought">
   <title>BNITZ</title>
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -103,14 +103,10 @@
         </svg>
         <figcaption class="portrait-name"></figcaption>
       </figure>
-      <figure class="preview" id="lang-frame" aria-label="A core and three satellites in a BNITZ map" hidden>
-        <div class="map">
-          <div class="orbit"></div>
-          <img class="symbol core" src="media/core.svg" alt="">
-          <img class="symbol s1" src="media/method.svg" alt="">
-          <img class="symbol s2" src="media/evidence.svg" alt="">
-          <img class="symbol s3" src="media/background.svg" alt="">
-        </div>
+      <figure class="preview" id="lang-frame" hidden>
+        <img src="media/bnitz-lang-finding-structure-in-time.webp" width="828" height="792"
+          alt="BNITZ map with Problem, Method, and Evidence orbiting the Core, and an Implication orbiting Evidence">
+        <figcaption>J. L. Elman, <i>Finding Structure in Time</i> (1990)</figcaption>
       </figure>
       <figure class="preview" id="face-frame" aria-label="Word2Face portrait comparison" hidden>
         <img class="portrait" src="media/word2face-federer-nadal.webp?v=2" alt="Word2Face portraits for Federer − grass + clay (left) and Nadal (right)">
@@ -145,28 +141,19 @@
         </ul>
         <figcaption>Cory Doctorow, <i>Printcrime</i></figcaption>
       </figure>
-      <figure class="preview" id="fhe-frame" aria-label="Homomorphic evaluation equation" hidden>
+      <figure class="preview" id="fhe-frame" aria-label="FHE decryption equation" hidden>
         <math display="block">
-          <mi>f</mi><mo stretchy="false">(</mo>
-          <mover class="keyed-arrow">
-            <mover accent="true">
-              <mrow>
-                <mi>x</mi>
-                <mpadded width="0"><mphantom><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mphantom></mpadded>
-              </mrow>
-              <mo stretchy="false">→</mo>
-            </mover>
-            <mo>∨</mo>
-          </mover>
-          <mo stretchy="false">)</mo>
-          <mo>=</mo>
+          <mover class="keyed-arrow"><mo stretchy="false">←</mo><mo accent="false">∧</mo></mover>
+          <mo stretchy="false">(</mo><mspace width="0.167em"></mspace>
           <mover class="keyed-arrow">
             <mover accent="true">
               <mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow>
               <mo class="expression-arrow" stretchy="false">→</mo>
             </mover>
-            <mo>∨</mo>
+            <mo accent="false">∨</mo>
           </mover>
+          <mspace width="0.167em"></mspace><mo stretchy="false">)</mo>
+          <mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo>
         </math>
       </figure>
     </div>
