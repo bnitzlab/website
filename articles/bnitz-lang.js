@@ -30,6 +30,24 @@ function paintText(container, article) {
   return marks;
 }
 
+function linkChromeExtension() {
+  const phrase = 'BNITZ Lang Chrome extension';
+  const text = document.createTreeWalker(articleReader.querySelector('.lang-text'), NodeFilter.SHOW_TEXT);
+  for (let node = text.nextNode(); node; node = text.nextNode()) {
+    const start = node.data.indexOf(phrase);
+    if (start === -1) continue;
+    const link = document.createElement('a');
+    link.href = 'https://chromewebstore.google.com/detail/dnfimkidfchbcnpgcfcjbnodjdnbacbl?utm_source=item-share-cb';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const range = new Range();
+    range.setStart(node, start);
+    range.setEnd(node, start + phrase.length);
+    range.surroundContents(link);
+    return;
+  }
+}
+
 function createReader(reader, definitions, filterId) {
   const text = reader.querySelector('.lang-text');
   const map = reader.querySelector('.lang-map');
@@ -64,7 +82,7 @@ function createReader(reader, definitions, filterId) {
   });
   text.addEventListener('pointerleave', () => hover(null));
   map.addEventListener('pointerdown', event => {
-    if (event.target.closest('.planet')) event.preventDefault();
+    if (event.pointerType === 'mouse' && event.target.closest('.planet')) event.preventDefault();
   });
   reader.addEventListener('keydown', event => {
     if (event.key === 'Escape') select(null);
@@ -75,6 +93,9 @@ function createReader(reader, definitions, filterId) {
     marks = paintText(text, article);
     const drawing = document.createDocumentFragment();
     BNITZView.map(drawing, article, select, filterId);
+    // Apply the lime highlight and dark-gray ink in one filter for WebKit.
+    drawing.getElementById(filterId).querySelector('feColorMatrix').setAttribute(
+      'values', '.87 -.2 0 0 .2  0 .8 0 0 .2  0 -.2 0 0 .2  0 0 0 1 0');
     // Resolve the upstream renderer's relative icon URLs against its own script.
     for (const image of drawing.querySelectorAll('image')) {
       image.setAttribute('href', new URL(image.getAttribute('href'), viewURL).href);
@@ -98,24 +119,28 @@ function addExample(name, article) {
   link.className = 'reading';
   const title = document.createElement('span');
   title.textContent = article.title;
+  const metadata = document.createElement('span');
+  metadata.className = 'example-metadata';
   const author = document.createElement('span');
   author.textContent = article.author;
   const year = document.createElement('time');
   year.dateTime = year.textContent = article.year;
-  link.append(title, author, year);
+  metadata.append(author, year);
+  link.append(title, metadata);
   item.append(link);
   exampleList.append(item);
   return link;
 }
 
 async function load() {
-  if (typeof BNITZView === 'undefined') throw new Error('Could not load the BNITZ renderer.');
-  const response = await fetch(new URL('bnitz-lang.json', import.meta.url));
-  if (!response.ok) throw new Error('Could not load the BNITZ article.');
+  if (typeof BNITZView === 'undefined') throw new Error('Could not load the BNITZ Lang renderer.');
+  const response = await fetch(new URL('bnitz-lang.json?v=2', import.meta.url));
+  if (!response.ok) throw new Error('Could not load the BNITZ Lang article.');
   const {article, definitions, examples} = await response.json();
   const paintArticle = createReader(articleReader, definitions, 'article-planet-lime');
   const paintExample = createReader(selectedExample.querySelector('.lang-reader'), definitions, 'example-planet-lime');
   paintArticle(article);
+  linkChromeExtension();
   articleReader.hidden = false;
 
   const links = new Map();
@@ -168,6 +193,6 @@ async function load() {
 
 load().catch(() => {
   const status = document.querySelector('.lang-status');
-  status.textContent = 'Could not load the BNITZ article.';
+  status.textContent = 'Could not load the BNITZ Lang article.';
   status.hidden = false;
 });
