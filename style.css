@@ -94,37 +94,6 @@ main {
 .portrait { aspect-ratio: 700 / 430; object-fit: cover; object-position: top; }
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
 #face-frame figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#print-frame { justify-items: stretch; gap: 8px; }
-.print-comparison { padding: 0; list-style: none; }
-.print-edition {
-  display: grid;
-  grid-template-columns: 5.5em minmax(0, 1fr) max-content;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #e6e4df;
-}
-.print-edition:first-child { padding-top: 0; }
-.print-pages {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 40px));
-  justify-content: center;
-  gap: 4px;
-}
-.print-page {
-  aspect-ratio: 465 / 624;
-  padding: 9% 12%;
-  background: #fbf5e7;
-  border: 1px solid #d9ceba;
-}
-.print-page::before {
-  display: block;
-  height: 100%;
-  background: linear-gradient(#81776b 40%, transparent 40%) top / 100% calc(100% / 21) repeat-y;
-  clip-path: inset(0 0 calc((21 - var(--lines, 21)) / 21 * 100%) 0);
-  content: "";
-}
-.print-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 #fhe-frame math { font-size: clamp(min(16px, 5vw), 3vw, 28px); }
 /* Reserve space in MathML and scale the glyph inside a centered HTML box. */
 .expression-arrow {
