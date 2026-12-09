@@ -1,7 +1,7 @@
 {
   "article": {
     "version": 3,
-    "title": "BNITZ Lang: a visual notation for scientific arguments",
+    "title": "BNITZ Lang: a visual notation for scientific knowledge",
     "author": "E. Bottazzi",
     "year": 2026,
     "text": "Scientific papers share recurring structures across disciplines. Whether we’re reading a paper in astrophysics, linguistics, biology or cryptography, we often ask the same questions. What problem does it address? What does it contribute? What evidence supports that contribution?\n\nA. N. Whitehead argued that a good notation sets the brain free to concentrate on more advanced problems. Could a shared visual notation do the same for readers trying to follow a scientific argument?\n\nBNITZ Lang is a visual notation for navigating scientific literature. Inspired by nucleus–satellite relations in Rhetorical Structure Theory, it represents a paper as a planetary map. The Core sits at the centre and represents the paper’s main contribution. Each satellite takes one of six roles (Problem, Background, Method, Implication, Evidence or Scope) according to how it relates to the planet it orbits. These relations can nest. For example, a Method planet can orbit the Core and have a Background planet of its own that shows which earlier work the method builds on.\n\nThe BNITZ Lang Chrome extension uses an LLM to draw maps from arXiv papers. It first maps the abstract, then finds passages in the body of the paper that correspond to each planet. Selecting a planet highlights those passages in the paper.\n\nThe long-term goal is to establish BNITZ Lang as the notation for reading and writing scientific arguments.",

@@ -4,6 +4,9 @@ const previews = document.querySelector('.previews');
 const mobileLayout = window.matchMedia('(max-width: 600px), (hover: none)');
 const previewNavigation = previews.querySelector('.preview-navigation');
 const articlePreviews = rows.map(row => [row, document.getElementById(row.getAttribute('aria-controls'))]);
+const langRow = list.querySelector('[aria-controls="lang-frame"]');
+const rowAfterLang = rows[rows.indexOf(langRow) + 1];
+const extensionLink = previews.querySelector('.extension-link');
 const portraitToggle = document.querySelector('button[aria-controls="inspirations-scene"]');
 const inspirations = document.querySelector('.inspirations-scene');
 const portraitItems = document.querySelector('#people');
@@ -125,13 +128,26 @@ previews.addEventListener('pointerleave', event => {
   if (event.pointerType === 'mouse' && pointerPreview) show(pinned);
 });
 list.addEventListener('focusout', event => {
-  if (!list.contains(event.relatedTarget)) show(pinned);
+  if (!list.contains(event.relatedTarget) && event.relatedTarget !== extensionLink) show(pinned);
 });
 list.addEventListener('keydown', event => {
-  // Restore the chosen panel before Tab looks for the next focus target.
-  if (!mobileLayout.matches && event.key === 'Tab' && !event.shiftKey && event.target === rows.at(-1)) {
+  if (mobileLayout.matches || event.key !== 'Tab') return;
+  const besideExtension = event.shiftKey ? rowAfterLang : langRow;
+  if (event.target === besideExtension) {
+    event.preventDefault();
+    show(langRow);
+    extensionLink.focus();
+  } else if (!event.shiftKey && event.target === rows.at(-1)) {
     show(pinned);
   }
+});
+extensionLink.addEventListener('keydown', event => {
+  if (mobileLayout.matches || event.key !== 'Tab') return;
+  event.preventDefault();
+  (event.shiftKey ? langRow : rowAfterLang).focus();
+});
+extensionLink.addEventListener('focusout', event => {
+  if (!mobileLayout.matches && !list.contains(event.relatedTarget)) show(pinned);
 });
 portraitToggle.addEventListener('click', () => {
   pinned = pinned === portraitToggle ? null : portraitToggle;
@@ -140,6 +156,7 @@ portraitToggle.addEventListener('click', () => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (inspirations.contains(document.activeElement)) portraitToggle.focus();
+    if (document.activeElement === extensionLink && !mobileLayout.matches) langRow.focus();
     pinned = null;
     show(null);
   }

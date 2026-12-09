@@ -76,6 +76,20 @@ main {
 .preview { justify-items: center; gap: 6px; }
 #lang-frame img, .portrait, #face-frame figcaption { width: min(100%, 350px); }
 #lang-frame img, .portrait { display: block; height: auto; }
+#lang-frame img, .extension-link { grid-area: 1 / 1; }
+.extension-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  gap: 5px;
+  min-height: 24px;
+  padding-inline: 4px;
+  background: white;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.extension-link:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 /* Show only the portrait area above the original labels. */
 .portrait { aspect-ratio: 700 / 430; object-fit: cover; object-position: top; }
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
