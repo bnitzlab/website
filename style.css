@@ -112,12 +112,16 @@ main {
 }
 .print-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 #fhe-frame math { font-size: clamp(min(16px, 5vw), 3vw, 28px); }
-.expression-arrow { transform: scaleX(2); }
-.expression-arrow.wide { transform: scaleX(2.35); }
+/* Reserve space in MathML and scale the glyph inside a centered HTML box. */
+.expression-arrow {
+  display: inline-block;
+  width: 1.75em;
+  text-align: center;
+  transform: scaleX(1.9);
+}
+.expression-arrow.wide { width: 2.2em; transform: scaleX(2.2); }
 .keyed-arrow > :last-child { transform: translateY(0.17em); }
-/* Stretchy standalone arrows carry more space above the glyph. */
-.keyed-arrow > mo:first-child:not([stretchy="false"]) + * { transform: translateY(0.85em); }
-.keyed-arrow > mo:first-child[stretchy="false"] + * { transform: translateY(0.08em); }
+.keyed-arrow > mo:first-child + * { transform: translateY(0.08em); }
 
 .article-page {
   --article-spacing: 20px;
