@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Word2Face turns word vectors into 3D faces so we can see how words relate.">
+  <title>Word2Face · BNITZ</title>
+  <link rel="canonical" href="https://bnitz.org/articles/word2face.html">
+  <link rel="icon" href="../media/favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../style.css?v=33">
+</head>
+<body>
+  <main class="article-page">
+    <article>
+      <header class="article-heading">
+        <h1>Word2Face</h1>
+        <div>E. Bottazzi · <time datetime="2026">2026</time></div>
+        <nav class="reader-links" aria-label="Word2Face links">
+          <a href="../" aria-label="Home">
+            <img src="../media/favicon.svg" width="16" height="16" alt="">
+          </a>
+        </nav>
+      </header>
+      <p><a href="https://arxiv.org/abs/1301.3781">Word2Vec</a> is an unsupervised neural network architecture that computes continuous vector representations of words. For example, the word <code>king</code> is associated with the vector <code>[0.125977, 0.029785, 0.008606, 0.139648, …]</code>, while <code>queen</code> is associated with <code>[0.005249, −0.143555, −0.069336, 0.123535, …]</code>. The Word2Vec model that we are working with transforms each word into a vector of 300 numbers.</p>
+      <p>The function <code>Word2Vec(word)</code> transforms a word into a set of numbers. This allows us to perform novel operations with words. For example, we can find the words that are close to <code>king</code> by looking at the vectors close to the vector <code>Word2Vec(king)</code>, which are the vectors for the words <code>queen</code>, <code>monarch</code>, <code>prince</code>, and <code>sultan</code>. We can also add and subtract word vectors. The often-cited result from the Word2Vec paper is that <code>Word2Vec(king) − Word2Vec(man) + Word2Vec(woman)</code> is very close to <code>Word2Vec(queen)</code>.
+      More generally, Word2Vec provides us with a continuous representation of the semantic space.</p>
+      <p>We don’t really know what these 300 dimensions mean individually. Yet the learned transformation encodes properties that make intuitive sense. <code>Word2Vec(Federer) − Word2Vec(grass) + Word2Vec(clay) ≈ Word2Vec(Nadal)</code>. Similarly, <code>Word2Vec(one) + Word2Vec(two) ≈ Word2Vec(three)</code>. The table compares the first and last 10 coordinates of the vectors for <code>Federer − grass + clay</code> and <code>Nadal</code>.</p>
+      <figure>
+        <img src="../media/word2face-vector-comparison.png?v=3" width="312" height="345" alt="Side-by-side values for Federer − grass + clay and Nadal, with rows labeled d₁ through d₁₀ and d₂₉₁ through d₃₀₀.">
+      </figure>
+      <p>Comparing two 300-dimensional vectors by eye gives us little sense of how close they are. We need a machine to do that calculation for us.</p>
+      <p>Herman Chernoff faced a similar problem in 1973. He wanted to make it easier for people to spot patterns in multivariate data. He proposed representing a vector as a face, where features such as the length of the nose and the curvature of the mouth correspond to its values. These are now known as <a href="https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/ChernoffFaces.pdf">Chernoff faces</a>.</p>
+      <p>Video games have popularized <a href="https://forums.larian.com/ubbthreads.php?ubb=showflat&amp;Number=719560">interfaces</a> with sliders to shape characters’ faces. Google’s <a href="https://github.com/google/GNM/blob/main/gnm/shape/README.md">GNM</a> can render a 3D head with 170 shape controls for details like the eyes, nose, mouth, jaw, and ears.</p>
+      <p>Chernoff’s early intuition, paired with advances in head-shape rendering, gives us an intuitive way to handle multidimensional Word2Vec vectors. Word2Face uses principal component analysis (PCA) to reduce each 300-dimensional vector to 170 values, one for each of Google’s shape controls. More details are available in the <a href="https://github.com/bnitzlab/word2face/blob/main/SPEC.md">Word2Face specification</a>.</p>
+      <p>Word2Face makes the continuous semantic space tractable to human eyes. People grow up studying and reacting to faces all the time, so faces give us a familiar way to compare nearby points. The following figure shows the faces for <code>Federer − grass + clay</code> and <code>Nadal</code>. Their similarity is obvious.</p>
+      <figure>
+        <img src="../media/word2face-federer-nadal.webp?v=2" width="420" height="287" alt="Two similar generated faces, labeled Federer − grass + clay and Nadal.">
+      </figure>
+      <p>Chernoff faces have limitations too. <a href="https://www.dannydorling.org/wp-content/files/dannydorling_publication_id2980.pdf">Danny Dorling</a> points out that people react more strongly to faces than to more neutral representations like crude vector coordinates. Therefore, we may pay more attention to the eyes or mouth than to the ears, making the corresponding variables seem more important.</p>
+      <p>Face recognition turns faces into numbers so machines can compare them. Word2Face turns numbers into faces so humans can compare them.</p>
+      <p><a href="https://bnitzlab.github.io/word2face/" target="_blank" rel="noopener">Try Word2Face</a></p>
+    </article>
+  </main>
+</body>
+</html>
