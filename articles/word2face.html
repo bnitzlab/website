@@ -31,6 +31,9 @@
       </figure>
       <p>Comparing two 300-dimensional vectors by eye gives us little sense of how close they are. We need a machine to do that calculation for us.</p>
       <p>Herman Chernoff faced a similar problem in 1973. He wanted to make it easier for people to spot patterns in multivariate data. He proposed representing a vector as a face, where features such as the length of the nose and the curvature of the mouth correspond to its values. These are now known as <a href="https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/ChernoffFaces.pdf">Chernoff faces</a>.</p>
+      <figure>
+        <img src="../media/chernoff-faces-1973.png" width="420" height="145" alt="Twelve Chernoff faces in two rows, with different eye, nose, mouth, and head shapes representing fossil measurements.">
+      </figure>
       <p>Video games have popularized <a href="https://forums.larian.com/ubbthreads.php?ubb=showflat&amp;Number=719560">interfaces</a> with sliders to shape characters’ faces. Google’s <a href="https://github.com/google/GNM/blob/main/gnm/shape/README.md">GNM</a> can render a 3D head with 170 shape controls for details like the eyes, nose, mouth, jaw, and ears.</p>
       <p>Chernoff’s early intuition, paired with advances in head-shape rendering, gives us an intuitive way to handle multidimensional Word2Vec vectors. Word2Face uses principal component analysis (PCA) to reduce each 300-dimensional vector to 170 values, one for each of Google’s shape controls. More details are available in the <a href="https://github.com/bnitzlab/word2face/blob/main/SPEC.md">Word2Face specification</a>.</p>
       <p>Word2Face makes the continuous semantic space tractable to human eyes. People grow up studying and reacting to faces all the time, so faces give us a familiar way to compare nearby points. The following figure shows the faces for <code>Federer − grass + clay</code> and <code>Nadal</code>. Their similarity is obvious.</p>
