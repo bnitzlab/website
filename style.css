@@ -13,11 +13,11 @@
 body {
   position: relative;
   width: calc(100% - clamp(48px, 10vw, 120px));
-  max-width: 720px;
+  max-width: 640px;
   min-height: 100svh;
   margin: 0 auto;
   --page-top: 64px;
-  --reader-gap: 64px;
+  --reader-gap: 28px;
 }
 h1, p, ul, figure { margin: 0; }
 h1 { font: inherit; }
@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 main {
   padding: 190px 0 32px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
   column-gap: var(--reader-gap);
   align-items: start;
 }
@@ -43,7 +43,7 @@ main {
 .reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
-  gap: 24px;
+  gap: 14px;
   align-items: baseline;
   padding: 1px 0;
 }
@@ -92,6 +92,8 @@ main {
 .preview-link:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 /* Show only the portrait area above the original labels. */
 .portrait { aspect-ratio: 700 / 430; object-fit: cover; object-position: top; }
+/* Use the two labelled faces on the right of the Stock2Face comparison. */
+#stock-frame .portrait { aspect-ratio: 7 / 5; object-position: right; }
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
 #face-frame figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #fhe-frame math { font-size: clamp(min(16px, 5vw), 3vw, 28px); }
@@ -109,6 +111,8 @@ main {
 .article-page {
   --article-spacing: 20px;
   display: block;
+  max-width: 540px;
+  margin-inline: auto;
   /* Match the visible top of the larger homepage wordmark. */
   padding: calc(var(--page-top) + 5px) 0 32px;
   font-size: 9.8px;
@@ -128,6 +132,7 @@ main {
   margin: -4px 0 0 8px;
 }
 .article-page :is(p, ul) { margin: 0 0 var(--article-spacing); }
+.article-page article :is(p, li) { text-align: justify; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 .article-page a { text-decoration: underline; text-underline-offset: 0.15em; }
 .article-page blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid #ddd; }
 .article-page figure { width: fit-content; max-width: 100%; margin: var(--article-spacing) auto; }
@@ -167,9 +172,6 @@ main {
 @media (hover: hover) {
   .reading:hover { color: inherit; background: var(--lime); }
 }
-@media (max-width: 900px) {
-  body { --reader-gap: 36px; }
-}
 @media (max-width: 600px) {
   body { --page-top: 32px; --reader-gap: 14px; }
   .home { padding-top: 148px; }
@@ -180,7 +182,6 @@ main {
   .lang-examples a { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 8px 0; }
   .lang-examples .example-metadata { display: block; }
   .lang-examples time::before { content: ' · '; }
-  .reading { gap: 14px; }
 }
 @media (max-width: 600px), (hover: none) {
   .home { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }

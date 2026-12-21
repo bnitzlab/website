@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Can you spot a pattern in 100 stocks by looking at their faces? Stock2Face uses Chernoff faces to show price change, relative volume and short interest.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BNITZ">
+  <meta property="og:url" content="https://bnitz.org/articles/stock2face.html">
+  <meta property="og:title" content="Stock2Face">
+  <meta property="og:description" content="Can you spot a pattern in 100 stocks by looking at their faces? Stock2Face uses Chernoff faces to show price change, relative volume and short interest.">
+  <meta property="og:image" content="https://bnitz.org/media/stock2face.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="A table of simulated stock data for AAPL and ANT alongside their two Chernoff faces.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stock2Face">
+  <meta name="twitter:description" content="Can you spot a pattern in 100 stocks by looking at their faces? Stock2Face uses Chernoff faces to show price change, relative volume and short interest.">
+  <meta name="twitter:image" content="https://bnitz.org/media/stock2face.png">
+  <meta name="twitter:image:alt" content="A table of simulated stock data for AAPL and ANT alongside their two Chernoff faces.">
+  <title>Stock2Face · BNITZ</title>
+  <link rel="canonical" href="https://bnitz.org/articles/stock2face.html">
+  <link rel="icon" href="../media/favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../style.css?v=40">
+</head>
+<body>
+  <main class="article-page">
+    <article>
+      <header class="article-heading">
+        <h1>Stock2Face</h1>
+        <div>E. Bottazzi · <time datetime="2026">2026</time></div>
+        <nav class="reader-links" aria-label="Stock2Face links">
+          <a href="../" aria-label="Home">
+            <img src="../media/favicon.svg" width="16" height="16" alt="">
+          </a>
+        </nav>
+      </header>
+      <p>Can we exploit the human ability to recognize facial features to develop a more intuitive notation for parsing multidimensional data? This is the question that pestered me during my studies in machine learning.</p>
+      <p>Then I found out about <a href="https://www.stat.cmu.edu/~rnugent/PCMI2016/papers/ChernoffFaces.pdf">Chernoff faces</a>, a way to represent multidimensional data as a face, where each variable corresponds to a facial feature.</p>
+      <p>For example, Chernoff used faces to represent measurements of fossil specimens found in Jamaica. Mouth curvature represents the number of chambers in the first spiral turn, eye size represents the maximum chamber height in the last turn, and eye slant represents the maximum chamber height in the first turn.</p>
+      <p>His goal was to assess whether humans could identify clusters of similar fossils simply by looking at their “faces”. The results supported his hypothesis. Participants could reproduce the three statistically identified clusters with very few errors.</p>
+      <figure>
+        <a href="../media/stock2face-fossils.png">
+          <img src="../media/stock2face-fossils.png" width="540" height="457" alt="Figure 1A from Chernoff’s 1973 paper shows 87 faces drawn from measurements of Jamaican fossil specimens.">
+        </a>
+      </figure>
+      <p>Inspired by Chernoff faces, I decided to <a href="word2face.html">apply them to word embeddings</a> and shared the results on <a href="https://www.reddit.com/r/dataisbeautiful/">r/dataisbeautiful</a>.</p>
+      <blockquote>
+        <p>Ok, I read the wiki on chernoff faces. Idk why op would post a novel use for an already novel concept. Turning stock market / economic data into a chernoff face would be more interesting. Then the wall street bets crowd might end up posting faces everyday.</p>
+      </blockquote>
+      <p>It turned out that mixing two novel concepts (Chernoff faces and word embeddings) at once might confuse people.</p>
+      <p><a href="https://bnitzlab.github.io/stock2face/">Stock2Face</a> is my second experiment with Chernoff faces. The core question remains the same. The scope is different. As suggested by <a href="https://www.reddit.com/user/Mobely/">u/Mobely</a>, let’s use stock market data.</p>
+      <p>For each stock, we consider just three variables. Mouth curvature represents the daily price change, eye size represents trading volume relative to its 20-day average, and face colour represents short interest as a percentage of tradable shares.</p>
+      <figure>
+        <a href="../media/stock2face.png">
+          <img src="../media/stock2face.png" width="720" height="240" alt="AAPL has a pale, wide-eyed smile. ANT has an orange face with smaller eyes and a frown. The table shows the three values behind each face.">
+        </a>
+        <figcaption>The illustrations use simulated stock data.</figcaption>
+      </figure>
+      <p>Imagine scanning a table of 100 stocks for signs of a potential short squeeze. You’d be looking for a heavily shorted stock whose price is rising rapidly on unusually high trading volume. Can you spot it?</p>
+      <figure>
+        <a href="../media/stock2face-squeeze-table.png">
+          <img src="../media/stock2face-squeeze-table.png" width="1664" height="1988" loading="lazy" alt="Table of price change, relative volume and short interest for 100 stocks, listed alphabetically in two blocks of 50.">
+        </a>
+      </figure>
+      <p>Now try again with the corresponding Stock2Face representation. You’re simply looking for an orange face with big eyes and a wide smile. It’s a financial version of <i>Where’s Waldo?</i></p>
+      <figure>
+        <a href="../media/stock2face-squeeze.png">
+          <img src="../media/stock2face-squeeze.png" width="1664" height="1988" loading="lazy" alt="The same 100 stocks in a ten-by-ten grid of faces. Six faces are orange. Only one also has big eyes and a wide smile.">
+        </a>
+      </figure>
+      <p>Can we turn a task that requires comparing three numbers into one of recognizing a single facial expression?</p>
+      <p>Stock2Face is part of a broader effort at BNITZ to design notation that, in <a href="https://forage.com/frege/foundations-of-arithmetic/">Frege’s words</a>, “does the thinking for us” (1884).</p>
+    </article>
+  </main>
+</body>
+</html>
