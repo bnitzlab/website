@@ -74,12 +74,10 @@ main {
 }
 .portrait-name { margin-top: 6px; padding: 1px 0; min-height: calc(2.7em + 2px); text-align: center; }
 .preview { justify-items: center; gap: 6px; }
-#lang-frame img, .portrait, #face-frame figcaption { width: min(100%, 350px); }
-#lang-frame img, .portrait { display: block; height: auto; }
+#lang-frame img, #stock-frame img, .portrait, #face-frame figcaption { width: min(100%, 350px); }
+#lang-frame img, #stock-frame img, .portrait { display: block; height: auto; }
 /* Show only the portrait area above the original labels. */
 .portrait { aspect-ratio: 700 / 430; object-fit: cover; object-position: top; }
-/* Use the two labelled faces on the right of the Stock2Face comparison. */
-#stock-frame .portrait { aspect-ratio: 7 / 5; object-position: right; }
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
 #face-frame figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #fhe-frame math {
@@ -132,6 +130,7 @@ mover[accent="true"] .expression-arrow {
 .article-page blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid #ddd; }
 .article-page figure { width: fit-content; max-width: 100%; margin: var(--article-spacing) auto; }
 .article-page figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.article-page .stock-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .article-page .fhe-interface-figure { width: 540px; }
 .article-page math { font-size: 12px; }
 .article-page math[display="block"] { font-size: 16px; }

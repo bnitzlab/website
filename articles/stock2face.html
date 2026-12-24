@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="The Nasdaq-100 as Chernoff faces. Colour shows daily price change, eye size shows relative volume and the mouth shows where the price sits in the day’s range.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="BNITZ">
   <meta property="og:url" content="https://bnitz.org/articles/stock2face.html">
   <meta property="og:title" content="Stock2Face">
-  <meta property="og:image" content="https://bnitz.org/media/stock2face.png?v=2">
+  <meta property="og:description" content="The Nasdaq-100 as Chernoff faces. Colour shows daily price change, eye size shows relative volume and the mouth shows where the price sits in the day’s range.">
+  <meta property="og:image" content="https://bnitz.org/media/stock2face-social.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="2400">
-  <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="A table of simulated stock data for AAPL and ANT alongside their two Chernoff faces.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ten technology stocks as Chernoff faces. CrowdStrike frowns and Datadog smiles despite their matching shades of green.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stock2Face">
-  <meta name="twitter:image" content="https://bnitz.org/media/stock2face.png?v=2">
-  <meta name="twitter:image:alt" content="A table of simulated stock data for AAPL and ANT alongside their two Chernoff faces.">
+  <meta name="twitter:description" content="The Nasdaq-100 as Chernoff faces. Colour shows daily price change, eye size shows relative volume and the mouth shows where the price sits in the day’s range.">
+  <meta name="twitter:image" content="https://bnitz.org/media/stock2face-social.png">
+  <meta name="twitter:image:alt" content="Ten technology stocks as Chernoff faces. CrowdStrike frowns and Datadog smiles despite their matching shades of green.">
   <title>Stock2Face · BNITZ</title>
   <link rel="canonical" href="https://bnitz.org/articles/stock2face.html">
   <link rel="icon" href="../media/favicon.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="../style.css?v=40">
+  <link rel="stylesheet" href="../style.css?v=49">
 </head>
 <body>
   <main class="article-page">
@@ -51,25 +54,28 @@
         <p>Ok, I read the wiki on chernoff faces. Idk why op would post a novel use for an already novel concept. Turning stock market / economic data into a chernoff face would be more interesting. Then the wall street bets crowd might end up posting faces everyday.</p>
       </blockquote>
       <p>It turned out that mixing two novel concepts (Chernoff faces and word embeddings) at once might confuse people.</p>
-      <p><a href="https://bnitzlab.github.io/stock2face/" target="_blank" rel="noopener">Stock2Face</a> is my second experiment after <a href="word2face.html">Word2Face</a>. The core question remains the same. The scope is different.</p>
-      <p>For each stock, we consider just three variables. Mouth curvature represents the daily price change, eye size represents trading volume relative to its 20-day average, and face colour represents short interest as a percentage of tradable shares. The higher the short interest, the deeper the violet.</p>
-      <figure>
-        <a href="../media/stock2face.png?v=2">
-          <img src="../media/stock2face.png?v=2" width="720" height="240" alt="AAPL is pale lavender with wide eyes and a smile. ANT is deep violet with smaller eyes and a frown. The table shows the three values behind each face.">
+      <p>So, after <a href="word2face.html">Word2Face</a>, I built <a href="https://bnitzlab.github.io/stock2face/" target="_blank" rel="noopener">Stock2Face</a>. I gave each of the 100 companies in the Nasdaq-100 a face.</p>
+      <p>At noon in New York on 24 December 2026, CrowdStrike and Datadog were both up 0.96%. So why is only one of them smiling?</p>
+      <figure class="stock-cards">
+        <a href="../media/stock2face-crwd.jpg">
+          <img src="../media/stock2face-crwd.jpg" width="262" height="222" alt="CrowdStrike frowns. Its price is up 0.96%, volume is 0.43 times its average and the price is 31.6% of the way up the day’s range.">
+        </a>
+        <a href="../media/stock2face-ddog.jpg">
+          <img src="../media/stock2face-ddog.jpg" width="262" height="222" alt="Datadog smiles. Its price is up 0.96%, volume is 0.27 times its average and the price is 72.2% of the way up the day’s range.">
         </a>
       </figure>
-      <p>Imagine scanning a table of 100 stocks for signs of a potential short squeeze. You’d be looking for a heavily shorted stock whose price is rising rapidly on unusually high trading volume. Can you spot it?</p>
+      <p>Both faces are the same shade of green because colour represents the price change since the previous close. Green means the stock is up and red means it’s down. The colour deepens up to a 3% move.</p>
+      <p>The mouth shows where the price sits between the day’s low and high. It curves from a frown at the low to a smile at the high, passing through a straight line at the midpoint. CrowdStrike was only 31.6% of the way up its range. Datadog was at 72.2%.</p>
+      <p>Why the small eyes? I compared the number of shares traded between the opening bell and noon with the average for those same hours over the previous 20 trading days. CrowdStrike was at 43% of its usual volume and Datadog at 27%. The higher the ratio, the larger the eyes.</p>
+      <p>I initially arranged the stocks alphabetically by ticker. One reader called this the “Alabama first” problem. Apple (AAPL) ended up next to Airbnb (ABNB). I now group the companies by sector, so Apple sits next to NVIDIA.</p>
+      <p>Here’s a financial version of <i>Where’s Waldo?</i> At noon that day, only one of the 100 stocks was down on above-average volume. Can you spot it?</p>
       <figure>
-        <a href="../media/stock2face-squeeze-table.png">
-          <img src="../media/stock2face-squeeze-table.png" width="1664" height="1988" loading="lazy" alt="Table of price change, relative volume and short interest for 100 stocks, listed alphabetically in two blocks of 50.">
+        <a href="../media/stock2face-map.jpg">
+          <img src="../media/stock2face-map.jpg" width="1400" height="2120" loading="lazy" alt="The 100 Nasdaq-100 companies grouped into 17 sectors at noon ET on 24 December 2026. Look for a red face with large eyes.">
         </a>
       </figure>
-      <p>Now try again with the corresponding Stock2Face representation. You’re simply looking for a deep violet face with big eyes and a wide smile. It’s a financial version of <i>Where’s Waldo?</i></p>
-      <figure>
-        <a href="../media/stock2face-squeeze.png?v=2">
-          <img src="../media/stock2face-squeeze.png?v=2" width="1664" height="1988" loading="lazy" alt="The same 100 stocks in a ten-by-ten grid of faces. Six faces are deep violet. Only one also has big eyes and a wide smile.">
-        </a>
-      </figure>
+      <p>It’s Ross Stores (ROST), in Retail trade. Its price was down 0.87% and its trading volume was 15% above average. The frown tells you it was trading near the day’s low.</p>
+      <p>On the <a href="https://bnitzlab.github.io/stock2face/" target="_blank" rel="noopener">live map</a>, click a face to see the three numbers behind it or the legend to see how each feature changes. The map updates every ten minutes during market hours using <a href="https://docs.alpaca.markets/us/reference/stockbars" target="_blank" rel="noopener">Alpaca data</a> delayed by at least 15 minutes.</p>
       <p>Can we turn a task that requires comparing three numbers into one of recognizing a single facial expression?</p>
       <p>Stock2Face is part of a broader effort at BNITZ to design notation that, in <a href="https://forage.com/frege/foundations-of-arithmetic/" target="_blank" rel="noopener">Frege’s words</a>, “does the thinking for us” (1884).</p>
     </article>
