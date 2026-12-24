@@ -82,13 +82,22 @@ main {
 #stock-frame .portrait { aspect-ratio: 7 / 5; object-position: right; }
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
 #face-frame figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#fhe-frame math { font-size: clamp(min(16px, 5vw), 3vw, 28px); }
+#fhe-frame math {
+  font-size: clamp(min(16px, 5vw), 3vw, 28px);
+  /* Optically center the heavier baseline beneath the arrow. */
+  transform: translate(-0.08em, -0.35em);
+}
 /* Reserve space in MathML and scale the glyph inside a centered HTML box. */
 .expression-arrow {
   display: inline-block;
   width: 1.75em;
   text-align: center;
   transform: scaleX(1.9);
+}
+/* Match the spacing above a long arrow to the shorter MathML arrow. */
+mover[accent="true"] .expression-arrow {
+  line-height: 0.65;
+  margin-top: -0.2em;
 }
 .expression-arrow.wide { width: 2.2em; transform: scaleX(2.2); }
 .keyed-arrow > :last-child { transform: translateY(0.17em); }
