@@ -55,13 +55,13 @@
       </blockquote>
       <p>It turned out that mixing two novel concepts (Chernoff faces and word embeddings) at once might confuse people.</p>
       <p><a href="https://bnitzlab.github.io/stock2face/" target="_blank" rel="noopener">Stock2Face</a> is my second experiment after <a href="word2face.html">Word2Face</a>. The core question remains the same. The scope is different.</p>
-      <p>For each stock, we consider just three variables. Face colour represents the daily price change (green for gains, red for losses), eye size represents trading volume relative to its 20-day average at the same time of day, and mouth curvature represents the price in today’s range. The dot on the bar marks the latest price between the day’s low (0%) and high (100%). The closer the price is to the day’s high, the wider the smile. The closer it is to the low, the deeper the frown.</p>
+      <p>For each stock, we consider three variables. Face colour represents the daily price change (green for gains, red for losses), eye size represents trading volume relative to its 20-day average at the same time of day, and mouth curvature represents the price in today’s range. The closer the current price is to the day’s high, the wider the smile. The closer it is to the low, the deeper the frown.</p>
       <figure class="stock-cards">
-        <a href="../media/stock2face-crwd.jpg?v=2">
-          <img src="../media/stock2face-crwd.jpg?v=2" width="262" height="230" alt="CrowdStrike frowns. Its price is up 0.96%, volume is 0.43 times its average and the dot is 31.6% of the way from the day’s low to its high.">
+        <a href="../media/stock2face-rost.jpg">
+          <img src="../media/stock2face-rost.jpg" width="262" height="230" alt="Ross Stores (ROST) has a pink face, large eyes and a frown. Its price is down 0.87%, volume is 1.15 times its average and the price is 13.2% of the way from the day’s low to its high.">
         </a>
-        <a href="../media/stock2face-ddog.jpg?v=2">
-          <img src="../media/stock2face-ddog.jpg?v=2" width="262" height="230" alt="Datadog smiles. Its price is up 0.96%, volume is 0.27 times its average and the dot is 72.2% of the way from the day’s low to its high.">
+        <a href="../media/stock2face-wday.jpg">
+          <img src="../media/stock2face-wday.jpg" width="262" height="230" alt="Workday (WDAY) has a green face, small eyes and a wide smile. Its price is up 3.19%, volume is 0.55 times its average and the price is 97% of the way from the day’s low to its high.">
         </a>
       </figure>
       <p>Imagine scanning a table of 100 stocks for signs of unusual trading activity. You’d be looking for a stock that’s up more than 3% and trading near the day’s high on at least 1.5 times its usual volume. Can you spot it?</p>
@@ -70,7 +70,7 @@
           <img src="../media/stock2face-table.png?v=2" width="1664" height="1988" loading="lazy" alt="Price change, relative volume and price in today’s range for 100 stocks at noon ET on 24 December 2026, listed alphabetically in two blocks of 50.">
         </a>
       </figure>
-      <p>Now try again with the corresponding Stock2Face representation, grouped by sector. You’re simply looking for a deep green face with big eyes and a wide smile. It’s a financial version of <i>Where’s Waldo?</i></p>
+      <p>Now try again with the corresponding Stock2Face representation, grouped by sector. You’re simply looking for a dark green face with big eyes and a wide smile. It’s a financial version of "<i>Where’s Waldo?</i>".</p>
       <figure>
         <a href="../media/stock2face-map.jpg?v=2">
           <img src="../media/stock2face-map.jpg?v=2" width="1400" height="2120" loading="lazy" alt="The 100 Nasdaq-100 companies grouped into 17 sectors at noon ET on 24 December 2026. Look for a deep green face with large eyes and a wide smile.">
