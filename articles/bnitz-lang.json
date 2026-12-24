@@ -1,24 +1,24 @@
 {
   "article": {
     "version": 3,
-    "title": "BNITZ Lang: a visual notation for scientific knowledge",
+    "title": "BNITZ Lang: a visual notation for scientific papers",
     "author": "E. Bottazzi",
     "year": 2026,
-    "text": "Scientific papers share recurring structures across disciplines. Whether we’re reading a paper in astrophysics, linguistics, biology or cryptography, we often ask the same questions. What problem does it address? What does it contribute? What evidence supports that contribution?\n\nA. N. Whitehead argued that a good notation sets the brain free to concentrate on more advanced problems. Could a shared visual notation do the same for readers trying to follow a scientific argument?\n\nBNITZ Lang is a visual notation for navigating scientific literature. Inspired by nucleus–satellite relations in Rhetorical Structure Theory, it represents a paper as a planetary map. The Core sits at the centre and represents the paper’s main contribution. Each satellite takes one of six roles (Problem, Background, Method, Implication, Evidence or Scope) according to how it relates to the planet it orbits. These relations can nest. For example, a Method planet can orbit the Core and have a Background planet of its own that shows which earlier work the method builds on.\n\nThe BNITZ Lang Chrome extension uses an LLM to draw maps from arXiv papers. It first maps the abstract, then finds passages in the body of the paper that correspond to each planet. Selecting a planet highlights those passages in the paper.\n\nThe long-term goal is to establish BNITZ Lang as the notation for reading and writing scientific arguments.",
+    "text": "Scientific papers share recurring structures across disciplines. Whether we’re reading a paper in astrophysics, linguistics, biology or cryptography, we often ask the same questions. What problem does it address? What does it contribute? What evidence supports that contribution?\n\nA. N. Whitehead argued that a good notation sets the brain free to concentrate on more advanced problems. Could a shared visual notation do the same for readers trying to follow a scientific paper?\n\nBNITZ Lang is a visual notation for navigating scientific literature. Inspired by nucleus–satellite relations in Rhetorical Structure Theory, it represents a paper as a planetary map. The Core sits at the centre and represents the paper’s main contribution. Each satellite takes one of six roles (Problem, Background, Method, Implication, Evidence or Scope) according to how it relates to the planet it orbits. These relations can nest. For example, a Method planet can orbit the Core and have a Background planet of its own that shows which earlier work the method builds on.\n\nThe BNITZ Lang Chrome extension uses an LLM to draw maps from arXiv papers. It first maps the abstract, then finds passages in the body of the paper that correspond to each planet. Selecting a planet highlights those passages in the paper.\n\nThe long-term goal is to establish BNITZ Lang as the notation for reading and writing scientific papers.",
     "core": "s1",
     "spans": [
       {
         "id": "s1",
-        "start": 483,
-        "end": 553,
+        "start": 480,
+        "end": 550,
         "highlights": [
           {
-            "start": 483,
-            "end": 553
+            "start": 480,
+            "end": 550
           },
           {
-            "start": 553,
-            "end": 666
+            "start": 550,
+            "end": 663
           }
         ]
       },
@@ -34,28 +34,28 @@
         "parent": "s1",
         "relation": "problem",
         "start": 281,
-        "end": 481
+        "end": 478
       },
       {
         "id": "s4",
         "parent": "s1",
         "relation": "method",
-        "start": 667,
-        "end": 894
+        "start": 664,
+        "end": 891
       },
       {
         "id": "s6",
         "parent": "s1",
         "relation": "implication",
-        "start": 1061,
-        "end": 1135
+        "start": 1058,
+        "end": 1132
       },
       {
         "id": "s8",
         "parent": "s1",
         "relation": "implication",
-        "start": 1302,
-        "end": 1409
+        "start": 1299,
+        "end": 1403
       }
     ]
   },

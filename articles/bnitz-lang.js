@@ -52,6 +52,7 @@ function createReader(reader, definitions, filterId) {
   const text = reader.querySelector('.lang-text');
   const map = reader.querySelector('.lang-map');
   const definition = reader.querySelector('.lang-definition');
+  const legends = new Map();
   let marks;
   let selected;
   let hovered;
@@ -59,6 +60,7 @@ function createReader(reader, definitions, filterId) {
   function highlight() {
     const ids = new Set(hovered ? marks.get(hovered).map(range => range.id) : selected ? [selected.id] : []);
     BNITZView.select(map, ...ids);
+    definition.textContent = [...ids].map(id => legends.get(id)).join(' ');
     for (const [mark, ranges] of marks) {
       mark.classList.toggle('is-highlighted', ranges.some(range => ids.has(range.id)));
     }
@@ -67,7 +69,6 @@ function createReader(reader, definitions, filterId) {
   function select(planet) {
     selected = selected === planet ? null : planet;
     hovered = null;
-    definition.textContent = selected ? `${BNITZModel.label(selected)} — ${definitions[selected.relation ?? 'core']}` : '';
     highlight();
   }
 
@@ -90,6 +91,7 @@ function createReader(reader, definitions, filterId) {
   return article => {
     selected = hovered = null;
     definition.textContent = '';
+    legends.clear();
     marks = paintText(text, article);
     const drawing = document.createDocumentFragment();
     BNITZView.map(drawing, article, select, filterId);
@@ -101,6 +103,7 @@ function createReader(reader, definitions, filterId) {
       image.setAttribute('href', new URL(image.getAttribute('href'), viewURL).href);
     }
     for (const planet of article.spans) {
+      legends.set(planet.id, `${BNITZModel.label(planet)} — ${definitions[planet.relation ?? 'core']}`);
       if (planet.highlights?.length === 0) {
         drawing.querySelector(`[data-id="${CSS.escape(planet.id)}"]`).setAttribute('aria-label', BNITZModel.label(planet));
       }
@@ -134,7 +137,7 @@ function addExample(name, article) {
 
 async function load() {
   if (typeof BNITZView === 'undefined') throw new Error('Could not load the BNITZ Lang renderer.');
-  const response = await fetch(new URL('bnitz-lang.json?v=3', import.meta.url));
+  const response = await fetch(new URL('bnitz-lang.json?v=4', import.meta.url));
   if (!response.ok) throw new Error('Could not load the BNITZ Lang article.');
   const {article, definitions, examples} = await response.json();
   const paintArticle = createReader(articleReader, definitions, 'article-planet-lime');
