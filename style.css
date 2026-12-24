@@ -58,21 +58,21 @@ main {
   margin-inline-start: calc(-1 * var(--reader-gap));
   padding-inline-start: var(--reader-gap);
 }
-.previews > :is(.preview, .inspirations-scene) {
+.preview {
   display: grid;
   width: min(100%, 350px);
   aspect-ratio: 20 / 21;
   align-content: center;
   margin-inline: auto;
 }
+.inspirations-scene { grid-column: 1 / -1; min-width: 0; }
 .table-drawing { display: block; width: 100%; height: auto; }
 .marker-color { flood-color: var(--lime); }
 #people > * { fill: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 @media (pointer: coarse) {
   #people > .portrait-object { stroke: transparent; stroke-width: 18px; }
 }
-.portrait-name { margin-top: 6px; padding: 1px 0; min-height: calc(2.7em + 2px); }
-.portrait-name:empty { visibility: hidden; }
+.portrait-name { margin-top: 6px; padding: 1px 0; min-height: calc(2.7em + 2px); text-align: center; }
 .preview { justify-items: center; gap: 6px; }
 #lang-frame img, .portrait, #face-frame figcaption { width: min(100%, 350px); }
 #lang-frame img, .portrait { display: block; height: auto; }
@@ -83,7 +83,7 @@ main {
 #lang-frame figcaption, #face-frame figcaption { text-align: center; }
 #face-frame figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #fhe-frame math {
-  font-size: clamp(min(16px, 5vw), 3vw, 28px);
+  font-size: min(3vw, 28px);
   /* Optically center the heavier baseline beneath the arrow. */
   transform: translate(-0.08em, -0.35em);
 }
@@ -170,6 +170,7 @@ mover[accent="true"] .expression-arrow {
 @media (max-width: 600px) {
   body { --page-top: 32px; --reader-gap: 14px; }
   .home { padding-top: 148px; }
+  #fhe-frame math { font-size: 20px; }
   .lang-reader { grid-template-columns: minmax(0, 1fr); }
   .lang-page .lang-definition { margin-top: 4px; }
   .lang-page .lang-examples { gap: 0; }
@@ -181,17 +182,15 @@ mover[accent="true"] .expression-arrow {
 @media (max-width: 600px), (hover: none) {
   .home { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .previews {
-    --preview-arrow-height: 44px;
     margin-inline-start: 0;
     padding-inline-start: 0;
   }
-  .inspirations-scene { margin-block-start: var(--preview-arrow-height); }
   /* Center the main orbit without painting outside the preview frame. */
   #lang-frame img { width: 92%; justify-self: start; }
   .preview-navigation { display: flex; justify-content: center; }
   .preview-navigation button {
     min-width: 44px;
-    min-height: var(--preview-arrow-height);
+    min-height: 44px;
     padding: 0;
     border: 0;
     color: inherit;

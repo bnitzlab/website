@@ -12,7 +12,6 @@ const highlight = document.querySelector('#portrait-highlight');
 const clippedHighlight = document.querySelector('#clipped-highlight');
 const outline = document.querySelector('#active-outline');
 const caption = document.querySelector('.portrait-name');
-let pinned = null;
 let mobileIndex = 0;
 let pointerPreview = false;
 let hoveredItem = null;
@@ -77,7 +76,16 @@ for (const item of portraitButtons) {
   });
 }
 
-document.addEventListener('pointerdown', event => {
+function setPortraitOpen(open) {
+  list.hidden = open;
+  previews.hidden = open;
+  inspirations.hidden = !open;
+  portraitToggle.setAttribute('aria-expanded', String(open));
+  if (!open) clearPortrait();
+}
+
+portraitToggle.addEventListener('click', () => setPortraitOpen(inspirations.hidden));
+inspirations.addEventListener('pointerdown', event => {
   if (!portraitItems.contains(event.target)) clearPortrait();
 });
 
@@ -85,10 +93,7 @@ function show(selected, fromPointer = false) {
   const isMobile = mobileLayout.matches;
   if (!selected && isMobile) selected = rows[mobileIndex];
   pointerPreview = fromPointer;
-  inspirations.hidden = selected !== portraitToggle;
-  previewNavigation.hidden = !isMobile || !inspirations.hidden;
-  if (inspirations.hidden) clearPortrait();
-  portraitToggle.setAttribute('aria-expanded', String(!inspirations.hidden));
+  previewNavigation.hidden = !isMobile;
   for (const [row, preview] of articlePreviews) {
     const active = row === selected;
     row.classList.toggle('is-previewed', active);
@@ -100,13 +105,14 @@ function show(selected, fromPointer = false) {
 
 function movePreview(offset) {
   mobileIndex = (mobileIndex + offset + rows.length) % rows.length;
-  show(pinned);
+  show();
 }
 
 previewNavigation.querySelector('.previous-preview').addEventListener('click', () => movePreview(-1));
 previewNavigation.querySelector('.next-preview').addEventListener('click', () => movePreview(1));
-mobileLayout.addEventListener('change', () => show(pinned));
-show(pinned);
+mobileLayout.addEventListener('change', () => show());
+show();
+renderPortrait();
 
 for (const row of rows) {
   row.addEventListener('pointerenter', event => {
@@ -114,7 +120,7 @@ for (const row of rows) {
   });
   row.addEventListener('pointerleave', event => {
     if (!mobileLayout.matches && event.pointerType === 'mouse' && !previews.contains(event.relatedTarget)) {
-      show(pinned);
+      show();
     }
   });
   row.addEventListener('focus', () => {
@@ -122,19 +128,14 @@ for (const row of rows) {
   });
 }
 previews.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse' && pointerPreview) show(pinned);
+  if (event.pointerType === 'mouse' && pointerPreview) show();
 });
 list.addEventListener('focusout', event => {
-  if (!list.contains(event.relatedTarget)) show(pinned);
-});
-portraitToggle.addEventListener('click', () => {
-  pinned = pinned === portraitToggle ? null : portraitToggle;
-  show(pinned);
+  if (!list.contains(event.relatedTarget)) show();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    if (inspirations.contains(document.activeElement)) portraitToggle.focus();
-    pinned = null;
-    show(null);
-  }
+  if (event.key !== 'Escape') return;
+  if (inspirations.contains(document.activeElement)) portraitToggle.focus();
+  if (!inspirations.hidden) setPortraitOpen(false);
+  else show();
 });
