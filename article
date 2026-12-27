@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+import argparse
+from datetime import date
+from html import escape
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
+import os
+from pathlib import Path
+import re
+import subprocess
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+parser = argparse.ArgumentParser()
+parser.add_argument("command", choices=["preview", "build"])
+parser.add_argument("slug")
+args = parser.parse_args()
+if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.slug):
+    parser.error("Use lowercase letters, digits and hyphens, e.g. my-post")
+
+source = Path(f"_articles/{args.slug}.md")
+output = Path(f"articles/{args.slug}.html")
+if not source.is_file():
+    parser.error(f"Create {source} first")
+
+
+def render():
+    heading, _, body = source.read_text(encoding="utf-8").lstrip().partition("\n")
+    if not heading.startswith("# ") or not heading[2:].strip():
+        raise ValueError(f"Start {source} with # Title")
+
+    # Use Pandoc's title block so the heading appears only in the article header.
+    result = subprocess.run(
+        ["pandoc", "--template=_articles/template.html", "--mathml", "--wrap=none",
+         "-V", f"slug={args.slug}", "-V", f"year={date.today().year}"],
+        input=f"% {heading[2:]}\n\n{body}", capture_output=True, encoding="utf-8",
+    )
+    if result.returncode:
+        raise ValueError(result.stderr)
+    return result.stdout
+
+
+def revision():
+    try:
+        return str(source.stat().st_mtime_ns)
+    except FileNotFoundError:
+        return "missing"
+
+
+class Preview(SimpleHTTPRequestHandler):
+    def send_head(self):
+        path = Path(self.translate_path(self.path)).resolve()
+        if path == root / "revision":
+            data = revision().encode()
+            mime = "text/plain"
+        elif path == root / output:
+            version = revision()
+            try:
+                page = render()
+            except (OSError, ValueError) as error:
+                page = f"<pre>{escape(str(error))}</pre></body>"
+            reload_script = f"""<script>
+setInterval(async () => {{
+  const response = await fetch('/revision');
+  if (await response.text() !== '{version}') location.reload();
+}}, 500);
+</script>
+"""
+            data = page.replace("</body>", reload_script + "</body>").encode()
+            mime = "text/html; charset=utf-8"
+        elif path in (root, root / "index.html", root / "style.css", root / "app.js") or (
+            path.parent in (root / "articles", root / "media") and path.is_file()
+        ):
+            return super().send_head()
+        else:
+            self.send_error(404)
+            return None
+
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return BytesIO(data)
+
+    def log_message(self, *args):
+        pass
+
+
+if args.command == "build":
+    if output.exists() and f"<!-- Generated from {source} -->" not in output.read_text():
+        parser.error(f"Refusing to overwrite {output}")
+    try:
+        output.write_text(render(), encoding="utf-8")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(output)
+else:
+    with ThreadingHTTPServer(("127.0.0.1", 0), Preview) as server:
+        print(f"http://127.0.0.1:{server.server_port}/{output}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
