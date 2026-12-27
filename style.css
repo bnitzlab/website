@@ -136,6 +136,12 @@ mover[accent="true"] .expression-arrow {
 .article-page math[display="block"] { font-size: 16px; }
 .article-page summary { width: fit-content; line-height: 1.35; cursor: pointer; }
 .article-page details[open] summary { margin-bottom: var(--article-spacing); }
+.article-page :is(.footnote-ref, .footnote-back) { text-decoration: none; }
+.article-page .footnote-ref sup { line-height: 0; }
+.article-page .footnotes hr { border: 0; border-top: 1px solid #ddd; }
+.article-page .footnotes > ol { padding-inline-start: 2em; }
+.article-page .footnotes p { margin-bottom: 6px; }
+.article-page .footnote-back { margin-inline-start: 0.4em; }
 
 .lang-reader {
   display: grid;
