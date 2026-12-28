@@ -31,7 +31,8 @@ def render():
 
     # Use Pandoc's title block so the heading appears only in the article header.
     result = subprocess.run(
-        ["pandoc", "--template=_articles/template.html", "--mathml", "--wrap=none",
+        ["pandoc", "--template=_articles/template.html",
+         "--katex=https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/", "--wrap=none",
          "-V", f"slug={args.slug}", "-V", f"year={date.today().year}"],
         input=f"% {heading[2:]}\n\n{body}", capture_output=True, encoding="utf-8",
     )
