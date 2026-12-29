@@ -78,7 +78,7 @@ The results show that the logistic regression over the attention weights of Mini
 Additionally, we consider three baselines:
 
 - Uniform random selection from all earlier paragraphs.
-- A search algorithm based on [BM25](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf).
+- A search algorithm based on [BM25](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf).
 - An LLM (Claude Haiku 5.5) tasked with finding the most relevant earlier paragraph for understanding the masked passage[^2].
 
 All three baselines perform worse than each of the nine attention-based systems.
@@ -107,4 +107,4 @@ Traditional single-colour highlighting assigns importance to a passage. Dynamic 
 
 [^1]: Since causal attention cannot look ahead, we only consider paragraphs that precede the one containing the selected passage $T$.
 
-[^2]: We trained the logistic regressions on 6,000 examples of citation recovery. We asked Haiku which paragraph would most help a reader, without giving it any examples or telling it that a citation was missing. We therefore can't attribute the difference in accuracy to the use of attention weights alone.
+[^2]: While the logistic regression models were trained on 6,000 examples of citation recovery, Haiku was given no examples in the prompt. We also didn't tell Haiku that a citation was missing. We therefore can't attribute the difference in accuracy to the use of attention weights alone.
