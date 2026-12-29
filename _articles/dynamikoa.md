@@ -1,5 +1,9 @@
 # Dynamic attention-based highlighting
 
+---
+demo: https://bnitzlab.github.io/dynamic-ab-highlighting/
+---
+
 We usually highlight text to signal "this matters". Single-colour highlighting represents a minimal, binary notation that allows a reader to distinguish important from un-important content.
 
 <figure style="width: min(244px, 92%); padding: 7px; border: 1px solid #000;">
