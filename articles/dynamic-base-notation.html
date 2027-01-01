@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Generated from _articles/dynamic-base-notation.md -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Dynamic base notation · BNITZ</title>
+  <link rel="canonical" href="https://bnitz.org/articles/dynamic-base-notation.html">
+  <link rel="icon" href="../media/favicon.png" type="image/png" sizes="32x32">
+  <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css" />
+  <link rel="stylesheet" href="../style.css?v=52">
+</head>
+<body>
+  <main class="article-page">
+    <article>
+      <header class="article-heading">
+        <h1>Dynamic base notation</h1>
+        <div>E. Bottazzi · <time datetime="2027">2027</time></div>
+        <div class="reader-links">
+          <a href="../" aria-label="Home">
+            <img src="../media/favicon.svg" width="16" height="16" alt="">
+          </a>
+        </div>
+      </header>
+      <p>The numeral system is a perfect example of notation. It is a set of symbols <span class="math inline">\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}</span> with rules that define how these symbols can be arranged (e.g., 10 comes after 9 and before 11) and what these arrangements mean.</p>
+      <p>As much as our numeral system feels tied to nature, it is of paramount importance to not forget that this is a human invention, as with any notation. The numeral system that we use is represented via Hindu-Arabic notation, which became popular in Europe from the 13th century onward, superseding Roman notation.</p>
+      <p>How and why did the switch happen? Roman notation was effective for addition and subtraction, but cumbersome for multiplication and division. The revolution of Hindu-Arabic notation lies in its positional nature. For example, the number 42 indicates that there are four tens because 4 is in the “tens” position. The principle of positional value made it possible to perform multiplication and division much more easily and represent any number via a set of just 10 symbols.</p>
+      <p>So why 10? 10 is the base of Hindu-Arabic notation. Its choice was completely arbitrary. Any base would have worked equally well. The consequence of this choice is that we developed a preference for multiplication and division that involve powers of 10. This choice is the reason why multiplying or dividing by 10 is easier than multiplying or dividing by 7.</p>
+      <p>Let’s look at an example. The number 42 can be decomposed into powers of 10 as follows:</p>
+      <p><span class="math display">
+      \begin{aligned}
+      42 &amp;= 4\times10^1+2\times10^0 \\
+          &amp;= 40+2
+      \end{aligned}
+      </span></p>
+      <p>Multiplying by 10 increases every exponent by one.</p>
+      <p><span class="math display">
+      \begin{aligned}
+      42 \times 10
+      &amp;= (4\times10^1+2\times10^0)\times10 \\
+      &amp;= 4\times10^2+2\times10^1 \\
+      &amp;= 400+20 \\
+      &amp;= 420
+      \end{aligned}
+      </span></p>
+      <p>Similarly, dividing it by 10 decreases every exponent by one.</p>
+      <p><span class="math display">
+      \begin{aligned}
+      42 \div 10
+      &amp;= (4\times10^1+2\times10^0) \div {10} \\
+      &amp;= 4\times10^0+2\times10^{-1} \\
+      &amp;= 4+0.2 \\
+      &amp;= 4.2
+      \end{aligned}
+      </span></p>
+      <p>A base-10 positional notation is optimized for multiplication and division by powers of 10. Multiplying by <span class="math inline">10^n</span> shifts all digits <span class="math inline">n</span> places to the left, while dividing by <span class="math inline">10^n</span> shifts them <span class="math inline">n</span> places to the right.</p>
+      <p>Georges Ifrah, in his book The Universal History of Numbers, <a href="https://www.ms.uky.edu/~sohum/ma330/files/Ifrah_numbers.pdf#page=368">argues</a> that the Hindu-Arabic numeral system has reached “mathematical perfection” and that “the only possible changes remaining could only affect the choice of the base and the graphical form of its core symbols”.</p>
+      <p>But what if the choice of the base wasn’t something we had to make once and for all? What if we could choose the base dynamically, depending on the problem at hand?</p>
+      <p>Multiplying 42 by 7 feels harder than multiplying it by 10. But what if we could dynamically change from base 10 to base 7?</p>
+      <p>42 in base 10 is equivalent to 60 in base 7.</p>
+      <p><span class="math display">42_{10} = 60_{7}</span></p>
+      <p>We can decompose <span class="math inline">60_{7}</span> into powers of 7 as follows:</p>
+      <p><span class="math display">
+      \begin{aligned}
+      60_{7} &amp;= 6\times7^1 + 0 \times 7^0 \\
+      \end{aligned}
+      </span></p>
+      <p>Now that the number is expressed in base 7, multiplication by 7 is just a shift-left operation.</p>
+      <p><span class="math display">60_{7} \times 7 = 600_{7}</span></p>
+      <p>Now we can switch back to base 10.</p>
+      <p><span class="math display">600_{7} = 294_{10}</span></p>
+      <p>If you feel like I’ve been cheating, you are not completely wrong. Yes, multiplying 42 by 7 is comically easy when you can express 42 in base 7, but switching the base itself is not trivial.</p>
+      <p>Switching bases is all about grouping. To find the base-7 representation of 42, think about carving 42 into groups whose sizes are powers of 7. In this case, you can extract 6 groups of <span class="math inline">7</span> units each, and you are left with 0 units, hence <span class="math inline">60_{7}</span>.</p>
+      <p>An important rule is that, given a base, you can only use digits from 0 up to the base minus 1. In the case of base 7, you can only use the digits <span class="math inline">\{0,1,2,3,4,5,6\}</span>. When it comes to grouping, this means that you can form at most 6 groups of a given size before moving to the next power of 7.</p>
+      <p>For example, take 68. We can carve out 9 groups of <span class="math inline">7</span> units with 5 spare units. But 7 groups of <span class="math inline">7</span> units are equivalent to a group of <span class="math inline">49=7^2</span> units. So we are left with 1 group of <span class="math inline">49</span> units, 2 groups of <span class="math inline">7</span> units and 5 spare units.</p>
+      <p><span class="math display">68_{10} = 125_{7}</span></p>
+      <p>This <a href="https://youtu.be/cfd2okhgXp4">YouTube tutorial</a> does a good job of teaching how to switch bases. My personal experience is that it gets easier after some practice, but it is still very hard to fully internalize it as an adult whose brain is hardwired for base-10 thinking.</p>
+      <figure>
+      <img src="../media/dynamic-base-notes.webp" width="2000" height="1500" alt="Handwritten calculations converting numbers between bases on three scraps of paper.">
+      </figure>
+      <p>But what if we could instill this intuition from the very beginning? What would be the best tool to teach kids to dynamically switch between bases?</p>
+      <p>In my experiments, I found it helpful to work with cubes. Each cube represents a unit. In the example, I use the cubes to switch from 68 in base 10 to 125 in base 7.</p>
+      <figure style="position: relative;">
+      <img src="../media/dynamic-base-blocks.webp" width="1620" height="2364" alt="68 in base ten becomes 125 in base seven. The same cubes form six tens and eight singles, then nine sevens and five singles, then a seven-by-seven square, two sevens and five singles."> <img src="../media/dynamic-base-annotations.svg" width="1620" height="2364" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none; filter: drop-shadow(0 1px 1.5px #301b0b);">
+      </figure>
+      <p>This method of representing numbers illustrates how it is all about finding different grouping criteria for the same underlying quantity.</p>
+      <p>Perhaps a better tool would be a Connect 4–like grid with removable dividers to allow for easier dynamic grouping of the same number of discs. Here’s a <a href="https://bnitzlab.github.io/math-connect-4/">virtual simulation</a> of the tool that I have in mind.</p>
+      <figure style="position: relative;">
+      <img src="../media/dynamic-base-grid.webp" width="1620" height="3096" alt="Six tens and eight singles make 68 discs. Eleven discs move to the tray during regrouping. The final grid shows a square of 49, two sevens and five singles, or 125 in base seven."> <img src="../media/dynamic-base-grid-annotations.svg" width="1620" height="3096" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none;">
+      </figure>
+      <p>I would love to see someone build a physical version of this tool and experiment with it in a classroom. Would kids develop an intuition for switching bases<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>? Would they spontaneously choose the most convenient base depending on the problem at hand?</p>
+      <p>If you are interested in exploring these questions, please get in touch.</p>
+      <hr />
+      <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+      <hr />
+      <ol>
+      <li id="fn1"><p>An interesting question is “Which bases should be taught?” The most necessary bases are the ones whose powers generate every other integer. Informally, you can think of these numbers as being to exponentiation what prime numbers are to multiplication. More formally, this is the set of <a href="https://oeis.org/A007916">non-perfect powers</a>, and the sequence begins with <span class="math inline">2,3,5,6,7,10,11,12,13,14,15,17,\ldots</span>. The first six bases are probably enough to cover most of the ground.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
