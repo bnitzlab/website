@@ -138,8 +138,8 @@ mover[accent="true"] .expression-arrow {
 .article-page .fhe-interface-figure { width: 540px; }
 .article-page math { font-size: 12px; }
 .article-page math[display="block"] { font-size: 16px; }
-.article-page .katex-display { margin: 0; overflow-x: auto; padding-block: 0.2em; }
-.article-page .katex-display > .katex { font-size: 1.4em; min-width: max-content; }
+.article-page .katex-display { margin: 0; padding-block: 0.2em; }
+.article-page .katex-display > .katex { font-size: 1.4em; white-space: normal; }
 .article-page summary { width: fit-content; line-height: 1.35; cursor: pointer; }
 .article-page details[open] summary { margin-bottom: var(--article-spacing); }
 .article-page :is(.footnote-ref, .footnote-back) { text-decoration: none; }
