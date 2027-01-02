@@ -105,8 +105,8 @@ Using cubes helps us understand that switching bases is about finding different 
 Perhaps a better tool would be a Connect 4–like grid with removable dividers to allow for easier dynamic grouping of the same number of discs. Here's a [virtual simulation](https://bnitzlab.github.io/math-connect-4/) of the tool that I have in mind.
 
 <figure style="position: relative; width: min(360px, 92%);">
-  <img src="../media/dynamic-base-grid.webp" width="1620" height="3096" alt="Six tens and eight singles make 68 discs. Eleven discs move to the tray during regrouping. The final grid shows a square of 49, two sevens and five singles, or 125 in base seven.">
-  <img src="../media/dynamic-base-grid-annotations.svg" width="1620" height="3096" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none;">
+  <img src="../media/dynamic-base-grid.webp?v=2" width="1620" height="3096" alt="Six tens and eight singles make 68 discs. Eleven discs move to the tray during regrouping. The final grid shows a square of 49, two sevens and five singles, or 125 in base seven.">
+  <img src="../media/dynamic-base-grid-annotations.svg?v=2" width="1620" height="3096" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none;">
 </figure>
 
 I would love to see someone build a physical version of this tool and experiment with it in a classroom. Would kids develop an intuition for switching bases?[^2] Would they spontaneously choose the most convenient base depending on the problem at hand?
