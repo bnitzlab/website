@@ -6,7 +6,7 @@ demo: https://bnitzlab.github.io/math-connect-4/
 
 The numeral system is a perfect example of notation. It is a set of symbols $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$ with rules that define how these symbols can be arranged (e.g., 10 comes after 9 and before 11) and what these arrangements mean.
 
-It is of paramount importance to not forget that the numeral system is a human invention, as with any notation. The choice of the symbols and the meaning that we assign to them is completely arbitrary.
+It is of paramount importance to not forget that the numeral system is a human invention, as with any notation. The choice of the symbols and the meaning that we assign to them is completely arbitrary.[^1]
 
 The numeral system that we use is represented via Hindu-Arabic notation, which became popular in Europe from the 13th century onward, superseding Roman notation.
 
@@ -91,7 +91,7 @@ This [YouTube tutorial](https://youtu.be/cfd2okhgXp4) does a good job of teachin
   <img src="../media/dynamic-base-notes.webp" width="2000" height="1500" alt="Handwritten calculations converting numbers between bases on three scraps of paper.">
 </figure>
 
-But what if we could instill this intuition from the very beginning?[^1] What would be the best tool to teach kids to dynamically switch between bases?
+But what if we could instill this intuition from the very beginning?[^2] What would be the best tool to teach kids to dynamically switch between bases?
 
 In my experiments, I found it helpful to work with cubes. Each cube represents a unit. In the example, I use the cubes to switch from 68 in base 10 to 125 in base 7.
 
@@ -109,9 +109,10 @@ Perhaps a better tool would be a Connect 4–like grid with removable dividers t
   <img src="../media/dynamic-base-grid-annotations.svg?v=2" width="1620" height="3096" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none;">
 </figure>
 
-I would love to see someone build a physical version of this tool and experiment with it in a classroom. Would kids develop an intuition for switching bases?[^2] Would they spontaneously choose the most convenient base depending on the problem at hand?
+I would love to see someone build a physical version of this tool and experiment with it in a classroom. Would kids develop an intuition for switching bases?[^3] Would they spontaneously choose the most convenient base depending on the problem at hand?
 
 If you are interested in exploring these questions, please get in touch.
 
-[^1]: History teaches us that notation is not a static concept but can evolve or be improved. According to Georges Ifrah, the switch from Roman notation to the Hindu-Arabic numeral system made it possible to carry out operations that had previously been inconceivable, opening up the path that led to the development of mathematics, science and technology. A new scientific revolution might be ahead of us, hindered only by our resistance to switching to a new notation.
-[^2]: An interesting question is \"Which bases should be taught?\" The most necessary bases are the ones whose powers generate every other integer. Informally, you can think of these numbers as being to exponentiation what prime numbers are to multiplication. More formally, this is the set of [non-perfect powers](https://oeis.org/A007916), and the sequence begins with $2,3,5,6,7,10,11,12,13,14,15,17,\ldots$. The first six bases are probably enough to cover most of the ground.
+[^1]: To see how deeply these arbitrary signs shape our thinking, consider [Leibniz’s 1677 thought experiment](https://monadica.org/t/2511-dialogus-august-1677-dialogue-on-the-connexion) — “Try, I ask you, whether you can set up any arithmetical calculation without numerical signs.”
+[^2]: History teaches us that notation is not a static concept but can evolve or be improved. According to Georges Ifrah, the switch from Roman notation to the Hindu-Arabic numeral system made it possible to carry out operations that had previously been inconceivable, opening up the path that led to the development of mathematics, science and technology. A new scientific revolution might be ahead of us, hindered only by our resistance to switching to a new notation.
+[^3]: An interesting question is \"Which bases should be taught?\" The most necessary bases are the ones whose powers generate every other integer. Informally, you can think of these numbers as being to exponentiation what prime numbers are to multiplication. More formally, this is the set of [non-perfect powers](https://oeis.org/A007916), and the sequence begins with $2,3,5,6,7,10,11,12,13,14,15,17,\ldots$. The first six bases are probably enough to cover most of the ground.
