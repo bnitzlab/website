@@ -10,7 +10,7 @@ It is of paramount importance to not forget that the numeral system is a human i
 
 The numeral system that we use is represented via Hindu-Arabic notation, which became popular in Europe from the 13th century onward, superseding Roman notation.
 
-How and why did the switch happen? Roman notation was effective for addition and subtraction, but cumbersome for multiplication and division. The revolution of Hindu-Arabic notation lies in its positional nature. For example, the number 42 indicates that there are four tens because 4 is in the “tens” position. The principle of positional value made it possible to perform multiplication and division much more easily and represent any number via a set of just 10 symbols.
+How and why did the switch happen? Roman notation was effective for addition and subtraction, but cumbersome for multiplication and division. The revolution of Hindu-Arabic notation lies in its positional nature. For example, the number 42 indicates that there are four tens because 4 is in the \"tens\" position. The principle of positional value made it possible to perform multiplication and division much more easily and represent any number via a set of just 10 symbols.
 
 So why 10? 10 is the base of Hindu-Arabic notation. Its choice was completely arbitrary. Any base would have worked equally well. The consequence of this choice is that we developed a preference for multiplication and division that involve powers of 10. This arbitrary choice is the reason why multiplying or dividing by 10 is easier than multiplying or dividing by 7.
 
@@ -49,7 +49,7 @@ $$
 
 A base-10 positional notation is optimized for multiplication and division by powers of 10. Multiplying by $10^n$ shifts all digits $n$ places to the left, while dividing by $10^n$ shifts them $n$ places to the right.
 
-Georges Ifrah, in his book The Universal History of Numbers, [argues](https://www.ms.uky.edu/~sohum/ma330/files/Ifrah_numbers.pdf#page=368) that the Hindu-Arabic numeral system has reached "mathematical perfection" and that "the only possible changes remaining could only affect the choice of the base and the graphical form of its core symbols".
+Georges Ifrah, in his book The Universal History of Numbers, [argues](https://www.ms.uky.edu/~sohum/ma330/files/Ifrah_numbers.pdf#page=368) that the Hindu-Arabic numeral system has reached \"mathematical perfection\" and that \"the only possible changes remaining could only affect the choice of the base and the graphical form of its core symbols\".
 
 But what if the choice of the base wasn't something we had to make once and for all? What if we could choose the base dynamically, depending on the problem at hand? 
 
@@ -87,7 +87,7 @@ $$68_{10} = 125_{7}$$
 
 This [YouTube tutorial](https://youtu.be/cfd2okhgXp4) does a good job of teaching how to switch bases. My personal experience is that it gets easier after some practice, but it is still very hard to fully internalize it as an adult whose brain is hardwired for base-10 thinking.
 
-<figure>
+<figure style="width: min(360px, 92%);">
   <img src="../media/dynamic-base-notes.webp" width="2000" height="1500" alt="Handwritten calculations converting numbers between bases on three scraps of paper.">
 </figure>
 
@@ -95,7 +95,7 @@ But what if we could instill this intuition from the very beginning?[^1] What wo
 
 In my experiments, I found it helpful to work with cubes. Each cube represents a unit. In the example, I use the cubes to switch from 68 in base 10 to 125 in base 7.
 
-<figure style="position: relative;">
+<figure style="position: relative; width: min(360px, 92%);">
   <img src="../media/dynamic-base-blocks.webp" width="1620" height="2364" alt="68 in base ten becomes 125 in base seven. The same cubes form six tens and eight singles, then nine sevens and five singles, then a seven-by-seven square, two sevens and five singles.">
   <img src="../media/dynamic-base-annotations.svg" width="1620" height="2364" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none; filter: drop-shadow(0 1px 1.5px #301b0b);">
 </figure>
@@ -104,7 +104,7 @@ Using cubes helps us understand that switching bases is about finding different 
 
 Perhaps a better tool would be a Connect 4–like grid with removable dividers to allow for easier dynamic grouping of the same number of discs. Here's a [virtual simulation](https://bnitzlab.github.io/math-connect-4/) of the tool that I have in mind.
 
-<figure style="position: relative;">
+<figure style="position: relative; width: min(360px, 92%);">
   <img src="../media/dynamic-base-grid.webp" width="1620" height="3096" alt="Six tens and eight singles make 68 discs. Eleven discs move to the tray during regrouping. The final grid shows a square of 49, two sevens and five singles, or 125 in base seven.">
   <img src="../media/dynamic-base-grid-annotations.svg" width="1620" height="3096" alt="" style="position: absolute; inset: 0; width: 100%; pointer-events: none;">
 </figure>
@@ -114,4 +114,4 @@ I would love to see someone build a physical version of this tool and experiment
 If you are interested in exploring these questions, please get in touch.
 
 [^1]: History teaches us that notation is not a static concept but can evolve or be improved. According to Georges Ifrah, the switch from Roman notation to the Hindu-Arabic numeral system made it possible to carry out operations that had previously been inconceivable, opening up the path that led to the development of mathematics, science and technology. A new scientific revolution might be ahead of us, hindered only by our resistance to switching to a new notation.
-[^2]: An interesting question is "Which bases should be taught?" The most necessary bases are the ones whose powers generate every other integer. Informally, you can think of these numbers as being to exponentiation what prime numbers are to multiplication. More formally, this is the set of [non-perfect powers](https://oeis.org/A007916), and the sequence begins with $2,3,5,6,7,10,11,12,13,14,15,17,\ldots$. The first six bases are probably enough to cover most of the ground.
+[^2]: An interesting question is \"Which bases should be taught?\" The most necessary bases are the ones whose powers generate every other integer. Informally, you can think of these numbers as being to exponentiation what prime numbers are to multiplication. More formally, this is the set of [non-perfect powers](https://oeis.org/A007916), and the sequence begins with $2,3,5,6,7,10,11,12,13,14,15,17,\ldots$. The first six bases are probably enough to cover most of the ground.
