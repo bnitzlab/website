@@ -38,7 +38,8 @@ def render():
     )
     if result.returncode:
         raise ValueError(result.stderr)
-    return result.stdout
+    # Keep double quotes straight, including in HTML attributes.
+    return result.stdout.replace("“", "&quot;").replace("”", "&quot;")
 
 
 def revision():
