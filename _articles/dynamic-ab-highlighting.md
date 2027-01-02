@@ -75,17 +75,19 @@ We consider nine open LLMs from three families: Qwen, Gemma and Ministral. We tr
 
 The results show that the logistic regression over the attention weights of Ministral 3 14B correctly identifies the cited paragraph starting from the masked passage 70% of the time, beating the same logistic regression built on top of the attention weights of other LLMs from the Qwen and Gemma families. In general, models from the Ministral family outperform their similarly sized counterparts from Qwen and Gemma.
 
-Additionally, we consider three baselines:
+Additionally, we consider four baselines:
 
 - Uniform random selection from all earlier paragraphs.
+- The paragraph immediately before the one containing the masked passage.
 - A search algorithm based on [BM25](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf).
 - An LLM (Claude Haiku 5.5) tasked with finding the most relevant earlier paragraph for understanding the masked passage[^2].
 
-All three baselines perform worse than each of the nine attention-based systems.
+All four baselines perform worse than each of the nine attention-based systems.
 
 | Baseline | Accuracy |
 |:---|:---|
 | Uniform random | 2.55% |
+| Previous paragraph | 6.70% |
 | BM25 | 24.00% |
 | Claude Haiku 5.5 | 38.75% |
 | Attention-based (best) | **70.30%** |
